@@ -9,6 +9,9 @@ A location-style kendama game for the browser. Roam a made-up town, find kendama
 
 ## Play
 
+<img src="qr-code.png" alt="QR code linking to the game" width="300">
+
+
 Once GitHub Pages is on, the game is at `https://gazorpy.github.io/ken-quest/`.
 
 - **iPhone:** open it in Safari, tap Share, then Add to Home Screen.
