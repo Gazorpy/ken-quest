@@ -1,5 +1,5 @@
 // Ken Quest offline cache: app shell first, then fonts and anything else as it is fetched.
-const CACHE = 'kenquest-v3';
+const CACHE = 'kenquest-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)));

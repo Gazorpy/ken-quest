@@ -103,6 +103,33 @@ h1,h2,h3{font-family:Bungee,Rubik,sans-serif;font-weight:400;line-height:1.05;ma
 .ff{background:none;color:var(--mute);font-size:13px;text-decoration:underline}
 .end{text-align:center}.end h2{font-size:clamp(32px,6vw,46px);color:var(--red)}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.rec .lv{display:flex;align-items:center;gap:6px}.rec .lv i{display:block;width:42px;height:6px;border-radius:6px;background:#f3d2cc;overflow:hidden}.rec .lv u{display:block;height:100%;width:0;background:var(--red);transition:width .4s}
+.rec .coin{display:flex;align-items:center;gap:4px}.ci{width:15px;height:15px;vertical-align:-2px;flex:none}
+.mute{background:rgba(255,255,255,.18);color:#fff;width:40px;min-height:34px;border-radius:99px;display:grid;place-items:center;padding:0;flex:none}.mute svg{width:20px;height:20px}.mute .off{display:none}.mute[aria-pressed=false] .on{display:none}.mute[aria-pressed=false] .off{display:block}
+.seg{display:flex;gap:4px;margin-bottom:16px;background:var(--line);padding:4px;border-radius:14px}.seg button{flex:1;background:none;font-weight:700;font-size:14px;min-height:40px;color:var(--mute)}.seg button[aria-selected=true]{background:var(--panel);color:var(--red);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.side>section{display:none}body[data-side=bag] #pBag,body[data-side=tricks] #pTricks,body[data-side=shop] #pShop,body[data-side=dex] #pDex{display:block}
+.prof .pl{display:flex;gap:14px;align-items:center}.lvbig{width:58px;height:58px;border-radius:16px;background:var(--red);color:#fff;font-family:Bungee;font-size:28px;display:grid;place-items:center;flex:none;box-shadow:0 4px 0 #9e1e15}
+.prof b{font-size:17px}.prof small,.ch small{display:block;color:var(--mute);font-size:13px;margin-top:4px}.bar.xp{height:10px;margin-top:6px}.bar.xp i{background:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px;text-align:center;font-size:12px;color:var(--mute);line-height:1.25}.stats b{display:block;font-size:19px;color:var(--ink)}
+.ch{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.ch:first-child{padding-top:0}.ch:last-child{border-bottom:0;padding-bottom:0}.ch b{font-size:15px}.ch .bar{margin-top:6px}
+.go.sm,.alt.sm{min-height:40px;font-size:14px;padding:0 14px;display:inline-flex;align-items:center;gap:5px;justify-content:center;font-weight:700;box-shadow:0 3px 0 #9e1e15}
+.alt.sm{background:var(--teal);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.25)}.go:disabled{background:var(--line);color:var(--mute);box-shadow:none;cursor:default}
+.claimed{font-size:13px;font-weight:700;color:var(--teal)}
+.sell{background:none;color:var(--mute);font-size:13px;text-decoration:underline;min-height:32px;padding:0;margin-top:2px}
+.tk{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}.tkh{display:flex;align-items:baseline;gap:8px}.tkh b{font-size:17px;flex:1}.pipo{color:var(--mute);opacity:.5;letter-spacing:1px;margin-left:-8px}
+.tk .flow{color:var(--mute);font-size:13px}.tk p{margin:6px 0 10px;font-size:14px}.tkb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.lock{font-size:12px;color:var(--mute)}
+.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.box b{font-size:14px;line-height:1.2}.box small{font-size:11.5px;color:var(--mute);line-height:1.3;flex:1}.box .go{padding:0 10px;width:100%}
+.boxart{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--bc),#2a1810);color:#fff;font-family:Bungee;font-size:26px;display:grid;place-items:center;transform:rotate(-6deg);margin-bottom:4px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.rev{display:flex;gap:12px;align-items:center;background:var(--panel);border:2px solid var(--red);border-radius:16px;padding:10px 14px;margin-top:10px;animation:up .3s}.rev .kd{width:50px;height:76px;flex:none}.rev b{display:block;font-size:16px}.rev small{display:block;color:var(--mute);font-size:13px}
+.tunek{display:flex;gap:12px;align-items:center;margin-bottom:12px}.tunek .kd{width:48px;height:72px;flex:none}.tunek b{display:block;margin-bottom:6px}.tbtns{display:grid;gap:8px}
+.shopc{display:flex;align-items:center;gap:6px;font-size:16px;margin-bottom:6px}.shopc .ci{width:20px;height:20px}
+.side h3{font-family:Bungee;font-weight:400;font-size:17px;margin:18px 0 8px;line-height:1.1}
+#toasts{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top));transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:max-content;max-width:92vw}
+.toast{background:#2a1810;color:#fff;border-radius:99px;padding:8px 16px;font-size:14px;font-weight:500;box-shadow:0 6px 18px rgba(0,0,0,.25);animation:up .25s;transition:opacity .4s,transform .4s;text-align:center}.toast.big{background:var(--red);font-weight:700;font-size:15px}.toast.out{opacity:0;transform:translateY(-8px)}
+.arena{position:relative}.xbtn{position:absolute;right:12px;top:12px;width:40px;height:40px;min-height:0;border-radius:50%;background:var(--line);font-size:24px;line-height:1;z-index:3;display:none;padding:0}
+#bt:not([data-mode=duel]) .score{display:none}#bt:not([data-mode=duel]) .xbtn{display:block}#bt:not([data-mode=duel]) .stage{margin-top:46px}
+.rw{font-weight:700;display:flex;justify-content:center;align-items:center;gap:6px;margin:4px 0 12px;font-size:17px}.rw .ci{width:18px;height:18px}
 .tabs,.mobonly{display:none}
 .hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--panel);border-radius:99px;padding:8px 16px;font-size:14px;font-weight:500;box-shadow:0 4px 14px rgba(0,0,0,.18);white-space:nowrap;pointer-events:none}
 .inst{display:flex;gap:12px;align-items:center;background:var(--red);color:#fff;border-radius:18px;padding:14px 16px;margin-bottom:16px}.inst b{display:block;font-size:16px}.inst p{margin:0;font-size:14px;opacity:.95}
@@ -115,11 +142,12 @@ h1,h2,h3{font-family:Bungee,Rubik,sans-serif;font-weight:400;line-height:1.05;ma
  .main{flex:1;display:block;padding:0;overflow:hidden;min-height:0;position:relative;max-width:none;width:100%;margin:0}
  .side{display:contents}.main section{position:absolute;inset:0;overflow:auto;padding:14px max(12px,env(safe-area-inset-left)) 24px;-webkit-overflow-scrolling:touch}
  #pMap{padding:0;overflow:hidden}.mapwrap{height:100%;border-radius:0;box-shadow:none}#pMap>.help{display:none}.mobonly{display:block}
- body:not([data-tab=map]) #pMap,body:not([data-tab=bag]) #pBag,body:not([data-tab=dex]) #pDex{display:none}
+ body:not([data-tab=map]) #pMap,body:not([data-tab=bag]) #pBag,body:not([data-tab=tricks]) #pTricks,body:not([data-tab=shop]) #pShop,body:not([data-tab=dex]) #pDex{display:none}
  .bag{max-height:none}
  .tabs{display:flex;background:var(--panel);border-top:1px solid var(--line);padding:4px max(6px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));flex:none}
  .tabs button{flex:1;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:700;color:var(--mute);min-height:54px}
- .tabs svg{width:24px;height:24px}.tabs button[aria-selected=true]{color:var(--red)}
+ .seg,.rec #rD{display:none}.side>section{display:block}.xbtn{top:calc(10px + env(safe-area-inset-top))}#toasts{top:calc(58px + env(safe-area-inset-top))}.boxes{gap:6px}.stats b{font-size:17px}
+ .tabs button{font-size:11px;min-height:52px}.tabs svg{width:22px;height:22px}.tabs button[aria-selected=true]{color:var(--red)}
  .ov{padding:0}.arena{width:100%;height:100%;max-height:none;border-radius:0;padding:calc(8px + env(safe-area-inset-top)) 12px calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}
  .side2>span:first-child{display:none!important}.side2 b{font-size:14px}.vs{font-size:18px}
  .stage{flex:0 0 clamp(150px,30dvh,280px);height:auto;margin:8px 0 6px}
@@ -131,19 +159,28 @@ h1,h2,h3{font-family:Bungee,Rubik,sans-serif;font-weight:400;line-height:1.05;ma
 
 @media(max-width:600px){.stage{height:240px}.lets span{width:28px;height:32px;font-size:16px}.top p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.enc,.lets span.on,#game.miss{animation:none}}
-</style></head><body data-tab="map">
+</style></head><body data-tab="map" data-side="bag">
 <header class="top"><h1>Ken Quest</h1><p>Roam the town, find kendama players, and duel them in a game of KEN. Lose and they take your ken.</p>
-<div class="rec"><span id="rW">0 wins</span><span id="rL">0 losses</span><span id="rD">0 found</span></div></header>
+<div class="rec"><span class="lv"><b id="lvN">Lv 1</b><i><u id="lvB"></u></i></span><span class="coin"><svg class="ci" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#f2b134" stroke="#b97a0c"/><circle cx="8" cy="8" r="4" fill="none" stroke="#b97a0c" stroke-width="1.2"/></svg><b id="coinN">0</b></span><span id="rD">0 found</span><button class="mute" id="mute" aria-pressed="true" aria-label="Sound on"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button></div></header>
 <main class="main">
 <section id="pMap">
 <div class="mapwrap" id="mw"><canvas id="map" aria-label="Town map with nearby players"></canvas><div class="near" id="near"></div><div id="enc"></div></div>
 <p class="help">Walk with the arrow keys or WASD, or tap the map. Tap a player to walk over, then challenge them. In a duel, every step of a trick is a quick skill game, drawn from a shuffled deck of 12, and the ken and tama perform each step you land. The map is a made-up town.</p>
 </section>
-<aside class="side"><section id="pBag">
+<aside class="side"><div class="seg" role="tablist" aria-label="Panels"><button role="tab" data-tab="bag" aria-selected="true">Bag</button><button role="tab" data-tab="tricks" aria-selected="false">Tricks</button><button role="tab" data-tab="shop" aria-selected="false">Shop</button><button role="tab" data-tab="dex" aria-selected="false">Dex</button></div><section id="pBag">
 <div class="inst" id="inst" hidden><div style="flex:1"><b>Install Ken Quest</b><p id="instTxt"></p></div><button id="instBtn" hidden>Install</button></div>
+<div class="card prof" id="prof"></div>
+<h2>Daily challenges</h2><div class="card" id="daily"></div>
 <h2>On your ken</h2><div class="card act" id="act"></div>
 <h2>Your bag</h2><div class="card"><div class="bag" id="bag"></div><button class="reset" id="reset">Start over with a fresh bag</button></div>
 <h2 class="mobonly" style="margin-top:20px">How to play</h2><div class="card mobonly"><p class="help" style="margin:0">Tap or drag on the map to walk. Walk up to a player and tap Play KEN. In a duel, every step of a trick is a quick skill game from a shuffled deck of 12, and the ken and tama perform each step you land. Spell K-E-N and you lose your kendama.</p></div>
+</section><section id="pTricks">
+<h2>Trick book</h2><p class="tiny" style="margin:0 0 12px">Watch any trick, or practise it with nothing at stake. Harder tricks unlock for setting in duels as you level up.</p><div id="tbook"></div>
+</section><section id="pShop">
+<h2>Shop</h2><div class="shopc" id="shopc"></div><p class="tiny" style="margin:0">Earn coins by winning duels, finishing daily challenges and levelling up.</p>
+<h3>Mystery boxes</h3><div class="boxes" id="boxes"></div><div id="reveal"></div>
+<h3>Tune your ken</h3><div class="card" id="tune"></div>
+<h3>Retry tokens</h3><div class="card" id="retry"></div>
 </section><section id="pDex">
 <h2>Kendama dex</h2><div class="card"><div class="dexh"><b id="dexc"></b><span class="tiny" style="margin:0">Win one to fill its spot</span></div><div id="dex"></div>
 <p class="tiny">Real brands and models from player forums and shops. Rarity here is for the game, loosely based on how hard each is to find. Not affiliated with any maker.</p></div>
@@ -152,9 +189,12 @@ h1,h2,h3{font-family:Bungee,Rubik,sans-serif;font-weight:400;line-height:1.05;ma
 <nav class="tabs" role="tablist" aria-label="Sections">
 <button role="tab" data-tab="map" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Map</button>
 <button role="tab" data-tab="bag" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="6" r="3.5"/><path d="M5 11h14l-3 2h-8zM11 13h2v6l1.5 2h-5l1.5-2z"/></svg>Bag</button>
+<button role="tab" data-tab="tricks" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/></svg>Tricks</button>
+<button role="tab" data-tab="shop" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Shop</button>
 <button role="tab" data-tab="dex" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>Dex</button>
 </nav>
-<div class="ov" id="bt" hidden><div class="arena" role="dialog" aria-label="Duel">
+<div id="toasts" aria-live="polite"></div>
+<div class="ov" id="bt" hidden><div class="arena" role="dialog" aria-label="Duel"><button class="xbtn" id="xclose" aria-label="Close">×</button>
 <div class="score"><div class="side2" id="sY"></div><div class="vs">vs</div><div class="side2" id="sT"></div></div>
 <div class="stage"><span class="who" id="who"></span><span class="tname" id="tname"></span><div id="stg"></div></div>
 <div id="say" aria-live="polite"></div>
@@ -222,7 +262,7 @@ const strCol=k=>k.str||'#f3efe6';
 function kSVG(k){const id='k'+(++sv);return`<svg viewBox="-42 -54 84 130" class="kd" aria-hidden="true"><defs>${tamaDefs(k,id)}</defs><ellipse cx="0" cy="74" rx="18" ry="3" fill="#000" opacity=".16"/>
 ${kenParts(k,id)}<path d="M0 6C9 30 16 44 15 20S12-34 1-49" stroke="${strCol(k)}" stroke-width="1.1" fill="none"/><g transform="translate(0 -29)">${tamaParts(k,id)}</g></svg>`}
 const rarTag=k=>`<span class="rar" style="background:${RAR[k.r][1]}">${RAR[k.r][0]}</span>`;
-const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const stars=n=>{n=Math.max(0,Math.min(5,Math.round(n)));return'★'.repeat(n)+'☆'.repeat(5-n)};
 
 /* ---------- save ---------- */
 let S=null;try{S=JSON.parse(localStorage.getItem('kenquest1'))}catch(e){}
@@ -233,16 +273,91 @@ S.bag.forEach(k=>{if(k.r>4)k.r=4});
 uid=Math.max(uid,...S.bag.map(k=>+k.id||0))+1;
 const save=()=>{try{localStorage.setItem('kenquest1',JSON.stringify(S))}catch(e){}};
 const activeKen=()=>S.bag.find(k=>k.id===S.active)||S.bag[0];
+/* ---------- progression: XP and levels, coins, daily challenges, sound ---------- */
+if(S.coins==null){S.coins=100+(S.w||0)*20;S.xp=(S.w||0)*60;S.retry=1}
+S.bosses=S.bosses||{};if(S.sound==null)S.sound=true;
+const UNL={1:1,2:2,3:4,4:6,5:8};
+function lvl(){let x=S.xp||0,L=1,need=80;while(x>=need&&L<30){x-=need;L++;need=80+(L-1)*50}return{L,cur:x,need}}
+const COIN='<svg class="ci" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#f2b134" stroke="#b97a0c"/><circle cx="8" cy="8" r="4" fill="none" stroke="#b97a0c" stroke-width="1.2"/></svg>';
+function toast(msg,kind=''){const t=document.createElement('div');t.className='toast '+kind;t.textContent=msg;$('#toasts').appendChild(t);setTimeout(()=>t.classList.add('out'),2800);setTimeout(()=>t.remove(),3300)}
+const addCoins=n=>{S.coins=(S.coins||0)+n};
+function addXP(n){const a=lvl().L;S.xp=(S.xp||0)+n;const b=lvl().L;
+ if(b>a){let c=0;for(let L=a+1;L<=b;L++)c+=50*L;addCoins(c);const un=Object.entries(UNL).find(([,l])=>l===b);toast(`Level ${b}! +${c} coins`+(un?` · ${'●'.repeat(+un[0])} tricks unlocked`:''),'big');SFX.level()}save()}
+function gain(k){if(k.dex&&!S.dex.includes(k.dex)){S.dex.push(k.dex);track('dex');addXP(50);return true}return false}
+const CH=[{id:'win2',t:'Win 2 duels',goal:2,ev:'win',rw:[100,60]},{id:'land6',t:'Land 6 tricks in duels',goal:6,ev:'land',rw:[60,40]},
+{id:'hard3',t:'Land 3 tricks rated ●●● or harder',goal:3,ev:'landHard',rw:[90,60]},{id:'games10',t:'Play 10 skill games',goal:10,ev:'game',rw:[50,30]},
+{id:'clean',t:'Win a duel without taking a letter',goal:1,ev:'clean',rw:[120,80]},{id:'strong',t:'Beat a ★★★★ or stronger rival',goal:1,ev:'strong',rw:[120,80]},
+{id:'dex',t:'Add a new kendama to your dex',goal:1,ev:'dex',rw:[80,50]},{id:'walk',t:'Walk 3,000 m around town',goal:3000,ev:'walk',rw:[40,30]},
+{id:'practice',t:'Practise 3 tricks in the trick book',goal:3,ev:'practice',rw:[40,30]},{id:'letters',t:'Give rivals 4 letters',goal:4,ev:'letter',rw:[70,40]}];
+const today=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+function ensureDaily(){const t=today();if(S.daily&&S.daily.date===t)return;let h=7;for(const c of t)h=(Math.imul(h,31)+c.charCodeAt(0))>>>0;
+ const pool=CH.map((_,i)=>i),got=[];while(got.length<3){h=(Math.imul(h,1103515245)+12345)>>>0;got.push(pool.splice(h%pool.length,1)[0])}
+ S.daily={date:t,list:got.map(i=>({id:CH[i].id,prog:0,claimed:false}))};save()}
+function track(ev,n=1){ensureDaily();let ch=false;for(const d of S.daily.list){const c=CH.find(c=>c.id===d.id);if(!c||c.ev!==ev||d.prog>=c.goal)continue;
+ d.prog=Math.min(c.goal,d.prog+n);ch=true;if(d.prog>=c.goal){toast(`Challenge done: ${c.t}. Claim it in your bag.`);SFX.coin()}}
+ if(ch){save();renderDaily()}}
+/* sound effects are synthesised with Web Audio, so there are no files to load */
+let AC=null;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(_){}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC}
+function tone(f,d,type='sine',v=.15,t0=0,slide){const a=S.sound&&ac();if(!a)return;try{const t=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
+ if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.03)}catch(_){}}
+function noise(d,v,f,t0=0){const a=S.sound&&ac();if(!a)return;try{const t=a.currentTime+t0,n=Math.max(1,Math.floor(a.sampleRate*d)),buf=a.createBuffer(1,n,a.sampleRate),ch=buf.getChannelData(0);
+ for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource(),bp=a.createBiquadFilter(),g=a.createGain();s.buffer=buf;bp.type='bandpass';bp.frequency.value=f;g.gain.value=v;
+ s.connect(bp).connect(g).connect(a.destination);s.start(t)}catch(_){}}
+const SFX={clack:()=>{noise(.05,.5,2200);tone(420,.07,'triangle',.12)},tink:()=>{tone(1900,.14,'sine',.1);tone(2850,.09,'sine',.05)},whoosh:()=>noise(.22,.14,700),
+ hit:()=>{tone(660,.07,'square',.05);tone(990,.1,'square',.05,.06)},miss:()=>tone(240,.28,'sawtooth',.07,0,90),letter:()=>{tone(160,.32,'square',.07);tone(120,.32,'square',.05,.05)},
+ win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.2,'triangle',.12,i*.11)),lose:()=>[392,330,262].forEach((f,i)=>tone(f,.28,'triangle',.1,i*.16)),
+ coin:()=>{tone(988,.08,'square',.05);tone(1319,.16,'square',.05,.07)},level:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.16,'square',.06,i*.08))};
+function renderProfile(){const v=lvl(),next=Object.entries(UNL).find(([,l])=>l>v.L),pc=v.cur/v.need*100;
+ $('#prof').innerHTML=`<div class="pl"><span class="lvbig">${v.L}</span><div style="flex:1"><b>Level ${v.L}</b><div class="bar xp"><i style="width:${pc}%"></i></div><small>${v.cur} / ${v.need} XP${next?` · Level ${next[1]} unlocks ${'●'.repeat(+next[0])} tricks`:''}</small></div></div>
+<div class="stats"><span><b>${S.w}</b>wins</span><span><b>${S.l}</b>losses</span><span><b>${S.coins}</b>coins</span><span><b>${S.retry||0}</b>retry tokens</span></div>`;
+ $('#lvN').textContent='Lv '+v.L;$('#lvB').style.width=pc+'%';$('#coinN').textContent=S.coins}
+function renderDaily(){ensureDaily();$('#daily').innerHTML=S.daily.list.map((d,i)=>{const c=CH.find(c=>c.id===d.id);if(!c)return'';const done=d.prog>=c.goal,
+ pr=c.id==='walk'?`${Math.floor(d.prog).toLocaleString()} / ${c.goal.toLocaleString()} m`:`${d.prog} / ${c.goal}`;
+ return`<div class="ch"><div style="flex:1"><b>${c.t}</b><div class="bar"><i style="width:${d.prog/c.goal*100}%"></i></div><small>${pr} · ${COIN} ${c.rw[0]} · ${c.rw[1]} XP</small></div>${d.claimed?'<span class="claimed">Claimed</span>':`<button class="go sm" data-ci="${i}" ${done?'':'disabled'}>Claim</button>`}</div>`}).join('')+'<p class="tiny">New challenges every day.</p>'}
+$('#daily').addEventListener('click',e=>{const b=e.target.closest('button[data-ci]');if(!b||b.disabled)return;const d=S.daily.list[+b.dataset.ci],c=CH.find(c=>c.id===d.id);if(!c||d.claimed||d.prog<c.goal)return;
+ d.claimed=true;addCoins(c.rw[0]);SFX.coin();toast(`+${c.rw[0]} coins · +${c.rw[1]} XP`);addXP(c.rw[1]);renderSide()});
+const BOXES=[{n:'Street box',p:60,odds:[[0,.85],[1,.15]]},{n:'Pro box',p:180,odds:[[1,.7],[2,.25],[3,.05]]},{n:'Collector box',p:450,odds:[[2,.75],[3,.22],[4,.03]]}];
+const SELL=[15,40,100,250,700],RETRY=75,upCost=v=>60*v;
+function rollTier(o){let x=Math.random();for(const[t,p]of o){if((x-=p)<0)return t}return o[o.length-1][0]}
+function renderShop(){const k=activeKen(),c=S.coins;$('#shopc').innerHTML=`${COIN}<b>${c}</b> coins`;
+ $('#boxes').innerHTML=BOXES.map((b,i)=>`<div class="box"><div class="boxart" style="--bc:${RAR[b.odds[b.odds.length-1][0]][1]}">?</div><b>${b.n}</b><small>${b.odds.map(([t,p])=>`${Math.round(p*100)}% ${RAR[t][0]}`).join(' · ')}</small><button class="go sm" data-act="box" data-i="${i}" ${c<b.p?'disabled':''}>${COIN} ${b.p}</button></div>`).join('');
+ $('#tune').innerHTML=`<div class="tunek">${kSVG(k)}<div style="flex:1"><b>${esc(full(k))}</b>${statRows(k)}</div></div><div class="tbtns">
+<button class="go sm" data-act="grip" ${k.grip>=5||c<upCost(k.grip)?'disabled':''}>${k.grip>=5?'Grip is maxed':`Sand the cups: +1 grip · ${COIN} ${upCost(k.grip)}`}</button>
+<button class="go sm" data-act="bal" ${k.bal>=5||c<upCost(k.bal)?'disabled':''}>${k.bal>=5?'Balance is maxed':`Fresh string: +1 balance · ${COIN} ${upCost(k.bal)}`}</button></div>`;
+ $('#retry').innerHTML=`<p class="tiny" style="margin:0 0 10px">Missed a step in a duel? Spend a token to try that step again. You have <b>${S.retry||0}</b> of 5.</p><button class="go sm" data-act="retry" ${c<RETRY||(S.retry||0)>=5?'disabled':''}>Buy a token · ${COIN} ${RETRY}</button>`}
+$('#pShop').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,k=activeKen();
+ if(a==='box'){const bx=BOXES[+b.dataset.i];if(S.coins<bx.p)return;S.coins-=bx.p;const nk=makeKen(rollTier(bx.odds));S.bag.push(nk);const isNew=gain(nk);SFX.win();
+  $('#reveal').innerHTML=`<div class="rev">${kSVG(nk)}<div><small>${esc(bx.n)} opened</small><b>${esc(full(nk))}</b>${rarTag(nk)}${isNew?'<small>New dex entry! +50 XP</small>':''}</div></div>`}
+ else if(a==='grip'||a==='bal'){const v=k[a];if(v>=5||S.coins<upCost(v))return;S.coins-=upCost(v);k[a]=v+1;SFX.coin();toast(`${full(k)}: ${a==='grip'?'grip':'balance'} ${v+1}/5`)}
+ else if(a==='retry'){if(S.coins<RETRY||(S.retry||0)>=5)return;S.coins-=RETRY;S.retry=(S.retry||0)+1;SFX.coin()}
+ save();renderSide()});
+const TIP={"Big Cup":"Let the tama hang, dip your knees, then pull it up and catch it in the big cup.","Small Cup":"Same motion as big cup, but the target is smaller, so keep your knees soft.",
+"Base Cup":"Turn the ken so the base cup faces up and pop the tama straight into it.","Spike":"Pull the tama straight up with a little spin so the hole faces down, then stick it on the spike.",
+"Candlestick":"Hold the ken upside down like a candle and catch the tama in the base cup.","Around the Block":"Big cup, small cup, then base cup, one smooth catch after another.",
+"Moshikame":"Rock between big cup and base cup with a steady knee bounce.","Around Japan":"Small cup, big cup, then finish on the spike.",
+"Around the World":"Big cup, small cup, base cup, then spike to close the loop.","Airplane":"Hold the tama, let the ken hang, swing it up and spike it from the side.",
+"Bird":"Pop the tama onto the cup's edge and balance it there with the spike in the hole.","Lighthouse":"Hold the tama, pull the ken up and balance it standing on the tama by the base cup.",
+"Earth Turn":"Hold the tama and swing the ken all the way around it, then catch it on the spike.","Lunar":"Hold the tama, flip the ken and balance it on its big cup on top.",
+"Juggle":"Hop the tama big cup, small cup, big cup, then stick the spike. Fast and light.","Stuntplane":"An airplane with an extra flip of the ken before it lands on the spike.",
+"Lighthouse Flip":"Get into lighthouse, pop the ken into a full flip, and land the lighthouse again."};
+function renderBook(){const L=lvl().L;$('#tbook').innerHTML=TRICKS.map((t,i)=>{const lock=L<UNL[t.d];return`<div class="tk"><div class="tkh"><b>${t.n}</b><span class="pips">${'●'.repeat(t.d)}</span><span class="pipo">${'○'.repeat(5-t.d)}</span></div><small class="flow">${flow(t)}</small><p>${TIP[t.n]||''}</p><div class="tkb"><button class="alt sm" data-w="${i}">Watch</button><button class="go sm" data-p="${i}">Practise</button>${lock?`<span class="lock">Set it in duels from level ${UNL[t.d]}</span>`:''}</div></div>`}).join('')}
+$('#tbook').addEventListener('click',e=>{const w=e.target.closest('[data-w]'),p=e.target.closest('[data-p]');if(w)watchTrick(TRICKS[+w.dataset.w]);else if(p)practiceTrick(TRICKS[+p.dataset.p])});
+let sellArm=0;
+$('#act').addEventListener('click',e=>{if(e.target.id!=='sell')return;const k=activeKen(),pr=SELL[k.r]||15;if(S.bag.length<2)return;
+ if(!sellArm){sellArm=1;e.target.textContent=`Tap again to sell ${full(k)}`;setTimeout(()=>{if(sellArm){sellArm=0;renderSide()}},3000);return}
+ sellArm=0;S.bag=S.bag.filter(x=>x!==k);S.active=S.bag[0].id;addCoins(pr);SFX.coin();toast(`Sold ${full(k)} for ${pr} coins`);save();renderSide()});
+
 function statRows(k){return`<div class="st">Grip<div class="bar"><i style="width:${k.grip*20}%"></i></div>Balance<div class="bar"><i style="width:${k.bal*20}%"></i></div></div>`}
 function renderSide(){const k=activeKen();S.active=k.id;
- $('#act').innerHTML=kSVG(k)+`<div style="flex:1"><span class="brand">${esc(k.brand||'No-name')}</span><b>${esc(k.name)}</b>${rarTag(k)}${statRows(k)}<p class="tiny" style="margin-top:6px">Higher grip and balance make every skill game a little easier.</p></div>`;
+ $('#act').innerHTML=kSVG(k)+`<div style="flex:1"><span class="brand">${esc(k.brand||'No-name')}</span><b>${esc(k.name)}</b>${rarTag(k)}${statRows(k)}<p class="tiny" style="margin-top:6px">Higher grip and balance make every skill game a little easier.</p>${S.bag.length>1?`<button class="sell" id="sell">Sell for ${SELL[k.r]||15} coins</button>`:''}</div>`;
  $('#bag').innerHTML=S.bag.map(b=>`<button data-id="${b.id}" class="${b.id===k.id?'on':''}" aria-pressed="${b.id===k.id}" style="border-bottom-color:${RAR[b.r][1]}">${kSVG(b)}<span>${esc(full(b))}</span></button>`).join('');
  const got=new Set(S.dex);$('#dexc').textContent=`${DEX.filter(d=>got.has(d.key)).length} of ${DEX.length} found`;
  $('#dex').innerHTML=RAR.map((r,t)=>`<p class="tiny" style="margin:8px 0 4px;color:${r[1]};font-weight:700">${r[0]}</p><div class="dex">${DEX.filter(d=>d.t===t).map(d=>`<span class="${got.has(d.key)?'got':''}" style="${got.has(d.key)?'background:'+r[1]:''}">${esc(d.label)}</span>`).join('')}</div>`).join('');
- $('#rW').textContent=S.w+(S.w===1?' win':' wins');$('#rL').textContent=S.l+(S.l===1?' loss':' losses');$('#rD').textContent=`${DEX.filter(d=>got.has(d.key)).length}/${DEX.length} dex`}
+ $('#rD').textContent=`${DEX.filter(d=>got.has(d.key)).length}/${DEX.length} dex`;renderProfile();renderDaily();renderShop();renderBook()}
 $('#bag').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.active=+b.dataset.id;save();renderSide()});
 let rs=0;$('#reset').onclick=e=>{if(!rs){rs=1;e.target.textContent='Tap again to wipe your bag and dex';setTimeout(()=>{rs=0;e.target.textContent='Start over with a fresh bag'},3000);return}
- rs=0;S=fresh();save();renderSide();e.target.textContent='Start over with a fresh bag'};
+ rs=0;S=fresh();S.coins=100;S.xp=0;S.retry=1;S.bosses={};S.sound=true;save();renderSide();e.target.textContent='Start over with a fresh bag'};
 
 /* ---------- map ---------- */
 const C=240,RW=56,N=11,WORLD=C*N;
@@ -258,9 +373,18 @@ const NAMES=["Juno","Taka","Rio","Mika","Dex","Ozzy","Lena","Kai","Sol","Remy","
 const COLS=["#e2632e","#1588a8","#7c3f8c","#2f8a4a","#d9820f","#c2366b","#4058c8","#8a5a2b"];
 let rivals=[],target=null;const keys={};
 function spawn(){let x,y;do{x=R(80,WORLD-80);y=R(80,WORLD-80)}while(Math.hypot(x-P.x,y-P.y)<260);
- const skill=pick([1,1,2,2,2,3,3,3,4,4,5]),q=Math.random(),r=skill===1?0:skill===2?(q<.35?1:0):skill===3?(q<.25?2:1):skill===4?(q<.2?3:2):(q<.12?4:q<.6?3:2);
+ const skill=Math.max(1,Math.min(5,Math.round(R(.6,1.6+lvl().L*.4)))),q=Math.random(),r=skill===1?0:skill===2?(q<.35?1:0):skill===3?(q<.25?2:1):skill===4?(q<.2?3:2):(q<.12?4:q<.6?3:2);
  const used=rivals.map(v=>v.name);return{id:++uid,x,y,vx:0,vy:0,t:0,name:pick(NAMES.filter(n=>!used.includes(n))),col:pick(COLS),skill,ken:makeKen(r)}}
 for(let i=0;i<10;i++)rivals.push(spawn());
+const BOSSES=[{key:'rook',name:'Rook',title:'Park Boss',lvl:3,skill:4.4,tier:2,x:2*C,y:8*C,col:'#2f8a4a',coins:250,xp:200},
+ {key:'vex',name:'Vex',title:'Plaza Boss',lvl:6,skill:5.4,tier:3,x:8*C,y:2*C,col:'#4058c8',coins:500,xp:350},
+ {key:'oda',name:'Sensei Oda',title:'Grand Master',lvl:9,skill:6.4,tier:4,x:9*C,y:9*C,col:'#3a2a20',coins:1000,xp:600}];
+BOSSES.forEach(b=>rivals.push({...b,id:++uid,boss:true,vx:0,vy:0,t:0,ken:makeKen(b.tier)}));
+function drawBoss(r,near,now,p){const lock=lvl().L<r.lvl;circ(r.x,r.y+21,18,'rgba(0,0,0,.2)');
+ cx.strokeStyle='#f2b134';cx.lineWidth=4;cx.globalAlpha=near&&near.r===r?.55+.45*Math.sin(now/180):.9;cx.beginPath();cx.arc(r.x,r.y,26,0,7);cx.stroke();cx.globalAlpha=1;
+ circ(r.x,r.y,20,'#fff');circ(r.x,r.y,17,lock?'#8f7f6e':r.col);cx.fillStyle='#fff';cx.font='700 15px Rubik,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(r.name[0],r.x,r.y+1);
+ cx.fillStyle='#f2b134';cx.beginPath();cx.moveTo(r.x-12,r.y-23);cx.lineTo(r.x-13,r.y-36);cx.lineTo(r.x-6,r.y-29);cx.lineTo(r.x,r.y-39);cx.lineTo(r.x+6,r.y-29);cx.lineTo(r.x+13,r.y-36);cx.lineTo(r.x+12,r.y-23);cx.closePath();cx.fill();
+ const tag=lock?`Lv ${r.lvl}`:S.bosses[r.key]?'BOSS ✓':'BOSS';cx.fillStyle=lock?p.tag:'#e23b2e';rr(r.x-30,r.y-62,60,18,9);cx.fillStyle=lock?p.ink:'#fff';cx.font='700 11px Rubik,sans-serif';cx.fillText(tag,r.x,r.y-52)}
 function rr(x,y,w,h,r){cx.beginPath();cx.roundRect?cx.roundRect(x,y,w,h,r):cx.rect(x,y,w,h);cx.fill()}
 function circ(x,y,r,f){cx.fillStyle=f;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
 function drawMap(now){const p=pal(),ox=P.x-VW/2,oy=P.y-VH/2;cx.save();cx.translate(-ox,-oy);
@@ -276,7 +400,7 @@ function drawMap(now){const p=pal(),ox=P.x-VW/2,oy=P.y-VH/2;cx.save();cx.transla
    parts.forEach((q,k)=>{const bx=x+q[0]*s+6,by=y+q[1]*s+6,bw=q[2]*s-12,bh=q[3]*s-12;cx.fillStyle='rgba(0,0,0,.14)';rr(bx+6,by+8,bw,bh,10);
     cx.fillStyle=p.bld[Math.floor(hs(i*3+k,j*5)*3)];rr(bx,by,bw,bh,10);cx.fillStyle='rgba(255,255,255,.22)';rr(bx+6,by+6,bw-12,8,4)})}}
  const near=nearest();
- for(const r of rivals){circ(r.x,r.y+16,13,'rgba(0,0,0,.18)');
+ for(const r of rivals){if(r.boss){drawBoss(r,near,now,p);continue}circ(r.x,r.y+16,13,'rgba(0,0,0,.18)');
   if(near&&near.r===r){cx.strokeStyle=r.col;cx.lineWidth=3;cx.globalAlpha=.5+.5*Math.sin(now/200);cx.beginPath();cx.arc(r.x,r.y,24+4*Math.sin(now/200),0,7);cx.stroke();cx.globalAlpha=1}
   circ(r.x,r.y,15,'#fff');circ(r.x,r.y,12.5,r.col);cx.fillStyle='#fff';cx.font='700 13px Rubik,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(r.name[0],r.x,r.y+1);
   cx.fillStyle=p.tag;rr(r.x-30,r.y-40,60,18,9);cx.fillStyle=RAR[r.ken.r][1];cx.font='11px Rubik,sans-serif';cx.fillText(stars(r.skill),r.x,r.y-30)}
@@ -294,14 +418,14 @@ const nk=e=>e.key.length===1?e.key.toLowerCase():e.key;
 addEventListener('keydown',e=>{if(keyH){if(keyH.key&&!e.repeat)keyH.key(nk(e),true);if([' ','Enter','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))e.preventDefault();return}
  if(!$('#bt').hidden)return;const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)){keys[k]=1;P.tx=null;target=null;e.preventDefault()}});
 addEventListener('keyup',e=>{if(keyH&&keyH.key)keyH.key(nk(e),false);keys[e.key.toLowerCase()]=0});
-let encId,last=performance.now(),nt=0;
+let encId,last=performance.now(),nt=0,walkAcc=0;
 function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if($('#bt').hidden){let dx=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0),dy=(keys.arrowdown||keys.s?1:0)-(keys.arrowup||keys.w?1:0);
   if(target){P.tx=target.x;P.ty=target.y;if(Math.hypot(target.x-P.x,target.y-P.y)<50){P.tx=null;target=null}}
   if(P.tx!=null){const ax=P.tx-P.x,ay=P.ty-P.y,d=Math.hypot(ax,ay);if(d<4)P.tx=null;else{dx=ax/d;dy=ay/d}}
-  const m=Math.hypot(dx,dy);if(m){P.x+=dx/m*190*dt;P.y+=dy/m*190*dt;if(dx)P.face=Math.sign(dx)}
+  const m=Math.hypot(dx,dy);if(m){P.x+=dx/m*190*dt;P.y+=dy/m*190*dt;if(dx)P.face=Math.sign(dx);walkAcc+=95*dt;if(walkAcc>=60){track('walk',walkAcc);walkAcc=0}}
   P.x=Math.max(20,Math.min(WORLD-20,P.x));P.y=Math.max(20,Math.min(WORLD-20,P.y));
-  const nr=nearest();for(const r of rivals){if(nr&&nr.r===r)continue;r.t-=dt;if(r.t<=0){r.t=R(1.5,4);const a=R(0,7),sp=Math.random()<.4?0:28;r.vx=Math.cos(a)*sp;r.vy=Math.sin(a)*sp}
+  const nr=nearest();for(const r of rivals){if(r.boss||(nr&&nr.r===r))continue;r.t-=dt;if(r.t<=0){r.t=R(1.5,4);const a=R(0,7),sp=Math.random()<.4?0:28;r.vx=Math.cos(a)*sp;r.vy=Math.sin(a)*sp}
    r.x=Math.max(40,Math.min(WORLD-40,r.x+r.vx*dt));r.y=Math.max(40,Math.min(WORLD-40,r.y+r.vy*dt))}
   const id=nr?nr.r.id:null;if(id!==encId){encId=id;renderEnc(nr&&nr.r)}
   if(now>nt){nt=now+600;renderNear()}}
@@ -310,6 +434,9 @@ function renderNear(){const list=rivals.map(r=>({r,d:Math.hypot(r.x-P.x,r.y-P.y)
  $('#near').innerHTML=list.map(({r,d})=>`<button data-id="${r.id}"><span class="dot" style="background:${r.col}">${esc(r.name[0])}</span>${esc(r.name)} <span style="color:var(--mute)">${Math.round(d/2)} m</span></button>`).join('')}
 $('#near').addEventListener('click',e=>{const b=e.target.closest('button');if(b)target=rivals.find(r=>r.id===+b.dataset.id)||null});
 function renderEnc(r){const el=$('#enc');if(!r){el.innerHTML='<div class="hint">Tap or drag on the map to walk to a player</div>';return}const k=r.ken,me=activeKen();
+ if(r.boss){const lock=lvl().L<r.lvl,first=!S.bosses[r.key];
+  el.innerHTML=`<div class="enc">${kSVG(k)}<div class="info"><b>${esc(r.name)}</b> <span style="color:#d9820f;font-weight:700">${esc(r.title)}</span><small>${lock?`Reach level ${r.lvl} to challenge. Bosses only set ●●● tricks or harder and stake ${/^[AEIOU]/.test(RAR[k.r][0])?'an':'a'} ${RAR[k.r][0]} kendama.`:`Boss duel for their ${esc(full(k))} (<b style="font-size:13px;color:${RAR[k.r][1]}">${RAR[k.r][0]}</b>) plus ${first?r.coins:Math.round(r.coins/2)} coins. You put up your ${esc(full(me))}.`}</small></div>${lock?'':'<button class="go" id="chal">Challenge</button>'}</div>`;
+  if(!lock)$('#chal').onclick=()=>startBattle(r);return}
  el.innerHTML=`<div class="enc">${kSVG(k)}<div class="info"><b>${esc(r.name)}</b> <span style="color:${r.col}">${stars(r.skill)}</span><small>Playing for their ${esc(full(k))} (<b style="font-size:13px;color:${RAR[k.r][1]}">${RAR[k.r][0]}</b>). You put up your ${esc(full(me))}.</small></div><button class="go" id="chal">Play KEN</button></div>`;
  $('#chal').onclick=()=>startBattle(r)}
 
@@ -337,8 +464,9 @@ function draw(){if(!SC)return;const p=pose;SC.k.setAttribute('transform',`transl
  const sk=Math.max(.3,1-(GY-p.ky)/420),st=Math.max(.3,1-(GY-p.ty)/420);SC.shK.setAttribute('transform',`translate(${p.kx} ${GY}) scale(${sk})`);SC.shT.setAttribute('transform',`translate(${p.tx} ${GY}) scale(${st})`)}
 const SLOW=matchMedia('(prefers-reduced-motion: reduce)').matches?.5:1;
 function play(frames,ok){return new Promise(res=>{let i=-1,A,T,t0;
- const step=now=>{if(!ok())return res();const f=frames[i],u=Math.min(1,(now-t0)/(f.d*SLOW));pose=at(A,f,T,u);draw();if(u<1)requestAnimationFrame(step);else next()};
- const next=()=>{i++;if(i>=frames.length||!ok())return res();A={...pose};T=targets(A,frames[i]);t0=performance.now();requestAnimationFrame(step)};next()})}
+ const step=now=>{if(!ok())return res();const f=frames[i],u=Math.min(1,(now-t0)/(f.d*SLOW));pose=at(A,f,T,u);draw();if(u<1)requestAnimationFrame(step);else{fx(f);next()}};
+ const next=()=>{i++;if(i>=frames.length||!ok())return res();const nf=frames[i];if(nf.arc||(Array.isArray(nf.t)&&nf.ease==='out'))SFX.whoosh();A={...pose};T=targets(A,frames[i]);t0=performance.now();requestAnimationFrame(step)};next()})}
+function fx(f){if(!(f.arc||f.ease==='in'))return;if(f.t==='spike')SFX.tink();else if(['big','small','base','bird'].includes(f.t)||(f.k&&f.k.on))SFX.clack()}
 function failAnim(ok){const p=pose;if(p.h==='t')return play([{d:650,k:'hang',t:[p.tx,p.ty+10],h:'t',ease:'in'}],ok);
  const[a,b]=rot(0,ANC,p.kr);return play([{d:420,k:[p.kx,p.ky,p.kr],t:[p.kx+a+55,p.ky+b+L-30],tr:p.tr+220,ease:'in'},{d:420,k:[HX,175,Math.round(p.kr/360)*360],t:'hang',ease:'out'}],ok)}
 function stage(k,who,tn=''){const id='s'+(++sv);
@@ -383,11 +511,23 @@ const alive=g=>B===g&&!g.over;
 function side(name,k,n,col){return`<span style="display:block;width:38px;height:56px">${kSVG(k)}</span><b style="color:${col}">${esc(name)}</b><div class="lets">${'KEN'.split('').map((c,i)=>`<span class="${i<n?'on':''}">${c}</span>`).join('')}</div>`}
 function renderScore(){$('#sY').innerHTML=side('You',B.mine,B.you,'var(--teal)');$('#sT').innerHTML=side(B.rival.name,B.rival.ken,B.them,B.rival.col)}
 const say=t=>{$('#say').textContent=t};
-function startBattle(r){B={rival:r,mine:activeKen(),you:0,them:0,setter:'you',over:false};P.tx=null;target=null;
- $('#bt').hidden=false;$('#ffrow').hidden=false;$('#ff').textContent='Forfeit';renderScore();stage(B.mine,'You');say(`You challenged ${r.name}. You set first.`);loop(B)}
+function openOv(mode){const o=$('#bt');o.hidden=false;o.dataset.mode=mode;keyH=null;$('#game').hidden=true;$('#game').innerHTML='';$('#ctl').innerHTML='';$('#ffrow').hidden=mode!=='duel';P.tx=null;target=null;
+ o.querySelector('.arena').setAttribute('aria-label',mode==='duel'?'Duel':mode==='watch'?'Trick demo':'Practice')}
+function closeOv(){if(B)B.over=true;keyH=null;$('#bt').hidden=true;$('#game').hidden=true;$('#game').innerHTML='';B=null;SC=null;renderSide()}
+$('#xclose').onclick=closeOv;
+function startBattle(r){B={rival:r,mine:activeKen(),you:0,them:0,setter:'you',over:false};openOv('duel');
+ $('#ff').textContent='Forfeit';renderScore();stage(B.mine,'You');say(r.boss?`Boss duel! ${r.name} only sets ●●● tricks or harder. You set first.`:`You challenged ${r.name}. You set first.`);loop(B)}
+async function watchTrick(t){const g={mode:'watch',over:false,mine:activeKen()};B=g;openOv('watch');stage(g.mine,'Demo',t.n);say(TIP[t.n]||t.n);const ok=()=>alive(g);await sleep(700);
+ for(let i=0;i<t.s.length;i++){if(!ok())return;say(`Step ${i+1} of ${t.s.length}: ${t.s[i][0]}`);await play(t.s[i][1],ok);await sleep(420)}
+ if(!ok())return;say(TIP[t.n]||'');$('#ctl').innerHTML=`<div class="gbtns"><button class="alt" id="wa">Watch again</button><button id="wp">Practise it</button></div>`;
+ $('#wa').onclick=()=>watchTrick(t);$('#wp').onclick=()=>practiceTrick(t)}
+async function practiceTrick(t){const g={mode:'practice',over:false,mine:activeKen()};B=g;openOv('practice');stage(g.mine,'You',t.n);say(`Practice: ${t.n}. Nothing is at stake here.`);await sleep(800);if(!alive(g))return;
+ const ok=await youTry(g,t);if(!alive(g))return;track('practice');if(ok)SFX.win();say(ok?`Nice! You landed ${t.n}.`:`So close. Give ${t.n} another go.`);
+ $('#ctl').innerHTML=`<div class="gbtns"><button class="alt" id="pw">Watch it</button><button id="pa">Try again</button></div><button class="ff" id="pd" style="display:block;margin:10px auto 0">Done</button>`;
+ $('#pw').onclick=()=>watchTrick(t);$('#pa').onclick=()=>practiceTrick(t);$('#pd').onclick=closeOv}
 const flow=t=>t.s.map(s=>s[0]).join(' → ');
-function chooseTrick(g){return new Promise(res=>{$('#ctl').innerHTML=`<div class="tricks">${TRICKS.map((t,i)=>`<button data-i="${i}"><b>${t.n}</b><small><span class="pips">${'●'.repeat(t.d)}</span>${'○'.repeat(5-t.d)}</small><small>${flow(t)}</small></button>`).join('')}</div>`;
- $('#ctl .tricks').onclick=e=>{const b=e.target.closest('button');if(b&&alive(g)){$('#ctl').innerHTML='';res(TRICKS[+b.dataset.i])}}})}
+function chooseTrick(g){const L=lvl().L;return new Promise(res=>{$('#ctl').innerHTML=`<div class="tricks">${TRICKS.map((t,i)=>{const lock=L<UNL[t.d];return`<button data-i="${i}" ${lock?'disabled style="opacity:.5"':''}><b>${t.n}</b><small><span class="pips">${'●'.repeat(t.d)}</span>${'○'.repeat(5-t.d)}</small><small>${lock?`Unlocks at level ${UNL[t.d]}`:flow(t)}</small></button>`}).join('')}</div>`;
+ $('#ctl .tricks').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled&&alive(g)){$('#ctl').innerHTML='';res(TRICKS[+b.dataset.i])}}})}
 /* ---------- 12 skill games: each trick step draws the next game from a shuffled deck ---------- */
 let keyH=null,deck=[],lastG=null;
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(_){}};
@@ -400,7 +540,7 @@ function runGame(id,g,label,D){return new Promise(res=>{const box=$('#game'),tim
   raf(fn){let lt=performance.now();const f=now=>{if(c.fin||!alive(g))return;const dt=Math.min(.05,(now-lt)/1000);lt=now;fn(dt,now);if(!c.fin)rafId=requestAnimationFrame(f)};rafId=requestAnimationFrame(f)},
   after(ms,fn){timers.push(setTimeout(()=>{if(!c.fin&&alive(g))fn()},ms))},
   limit(sec){const i=$('#tbi');if(!i)return;i.style.transition='none';i.style.width='100%';void i.offsetWidth;i.style.transition=`width ${sec}s linear`;i.style.width='0%';c.after(sec*1000,()=>c.end(false))},
-  end(ok){if(c.fin)return;c.fin=true;buzz(ok?18:[40,40,60]);cancelAnimationFrame(rafId);timers.forEach(clearTimeout);keyH=null;box.classList.add(ok?'hit':'miss');
+  end(ok){if(c.fin)return;c.fin=true;buzz(ok?18:[40,40,60]);(ok?SFX.hit:SFX.miss)();cancelAnimationFrame(rafId);timers.forEach(clearTimeout);keyH=null;box.classList.add(ok?'hit':'miss');
    setTimeout(()=>{box.classList.remove('hit','miss');box.hidden=true;box.innerHTML='';res(ok)},450)}};
  box.hidden=false;keyH=c;document.activeElement&&document.activeElement.blur&&document.activeElement.blur();GAMES[id](c)})}
 function mount(c,title,hint,area,btns,lim){$('#game').innerHTML=`<div class="gh"><b>${title}</b><span>${esc(c.label)} · <span id="ghint">${hint}</span></span></div>${area}${lim?'<div class="tb"><i id="tbi"></i></div>':''}${btns?`<div class="gbtns">${btns}</div>`:''}`;if(lim)c.limit(lim)}
@@ -473,15 +613,19 @@ const GAMES={
    el.addEventListener('animationend',()=>{if(el.isConnected){el.remove();spawn()}});area.appendChild(el)};
   spawn();if(D>.5)c.after(400,spawn)}};
 const GAME_N=Object.keys(GAMES).length;
-async function youTry(g,t){stage(B.mine,'You',t.n);const ok=()=>alive(g);
- for(let i=0;i<t.s.length;i++){const hit=await runGame(nextGame(),g,t.s[i][0],diffOf(t,B.mine));if(!ok())return false;
+function askRetry(){return new Promise(res=>{$('#ctl').innerHTML=`<div class="gbtns"><button class="alt" id="ry">Use a retry token (${S.retry} left)</button><button id="rn">Take the miss</button></div>`;
+ $('#ry').onclick=()=>{$('#ctl').innerHTML='';res(true)};$('#rn').onclick=()=>{$('#ctl').innerHTML='';res(false)}})}
+async function youTry(g,t){stage(B.mine,'You',t.n);const ok=()=>alive(g),duel=!g.mode;
+ for(let i=0;i<t.s.length;i++){let hit=await runGame(nextGame(),g,t.s[i][0],diffOf(t,B.mine));if(!ok())return false;track('game');
+  while(!hit&&duel&&(S.retry||0)>0){say(`Missed the ${t.s[i][0].toLowerCase()}.`);const use=await askRetry();if(!ok())return false;if(!use)break;
+   S.retry--;save();renderProfile();say(`Retry: ${t.s[i][0]}`);hit=await runGame(nextGame(),g,t.s[i][0],diffOf(t,B.mine));if(!ok())return false;track('game')}
   $('#ctl').innerHTML='';
   if(!hit){say(`Missed the ${t.s[i][0].toLowerCase()}.`);await failAnim(ok);await sleep(500);return false}
   await play(t.s[i][1],ok);if(!ok())return false}
- say(`Landed ${t.n}!`);await sleep(800);return true}
+ say(`Landed ${t.n}!`);if(duel){addXP(4*t.d);renderProfile();track('land');if(t.d>=3)track('landHard')}await sleep(800);return true}
 async function aiTry(g,t){const r=B.rival,ok=()=>alive(g);stage(r.ken,r.name,t.n);$('#ctl').innerHTML='';
  const land=Math.random()<Math.max(.2,Math.min(.93,.95-t.d*.11+r.skill*.06)),miss=land?-1:RI(0,t.s.length-1);await sleep(450);
- for(let i=0;i<t.s.length;i++){if(!ok())return false;if(i===miss){await failAnim(ok);say(`${r.name} missed the ${t.s[i][0].toLowerCase()} on ${t.n}.`);await sleep(900);return false}
+ for(let i=0;i<t.s.length;i++){if(!ok())return false;if(i===miss){SFX.miss();await failAnim(ok);say(`${r.name} missed the ${t.s[i][0].toLowerCase()} on ${t.n}.`);await sleep(900);return false}
   await play(t.s[i][1],ok);await sleep(120)}
  say(`${r.name} landed ${t.n}.`);await sleep(900);return true}
 async function defend(g,who,t){const n=who==='you'?B.you:B.them,tries=n===2?2:1;
@@ -493,23 +637,29 @@ async function loop(g){while(alive(g)){
   const ok=await youTry(g,t);if(!alive(g))return;
   if(!ok){B.setter='them';say(`Missed your set. ${B.rival.name} sets now.`);await sleep(1200);continue}
   const m=await defend(g,'them',t);if(!alive(g))return;
-  if(!m){B.them++;renderScore();say(`${B.rival.name} takes a ${'KEN'[B.them-1]}.`);await sleep(1200);if(B.them>=3)return finish(true)}}
- else{const r=B.rival,t=pick(TRICKS.filter(t=>t.d<=Math.min(5,r.skill+1)));stage(r.ken,r.name,t.n);say(`${r.name} sets ${t.n}.`);await sleep(800);
+  if(!m){B.them++;renderScore();SFX.letter();track('letter');say(`${B.rival.name} takes a ${'KEN'[B.them-1]}.`);await sleep(1200);if(B.them>=3)return finish(true)}}
+ else{const r=B.rival,t=pick(TRICKS.filter(t=>r.boss?t.d>=3:t.d<=Math.min(5,Math.round(r.skill)+1)));stage(r.ken,r.name,t.n);say(`${r.name} sets ${t.n}.`);await sleep(800);
   const ok=await aiTry(g,t);if(!alive(g))return;if(!ok){B.setter='you';continue}
   const m=await defend(g,'you',t);if(!alive(g))return;
-  if(!m){B.you++;renderScore();say(`You take a ${'KEN'[B.you-1]}.`);await sleep(1200);if(B.you>=3)return finish(false)}}}}
+  if(!m){B.you++;renderScore();SFX.letter();say(`You take a ${'KEN'[B.you-1]}.`);await sleep(1200);if(B.you>=3)return finish(false)}}}}
 function finish(win,forfeit){const g=B;g.over=true;keyH=null;$('#game').hidden=true;$('#game').innerHTML='';$('#ffrow').hidden=true;
- const r=g.rival,mine=g.mine;let gift=null,isNew=false;
- if(win){S.bag.push(r.ken);S.w++;if(r.ken.dex&&!S.dex.includes(r.ken.dex)){S.dex.push(r.ken.dex);isNew=true}}
- else{S.bag=S.bag.filter(k=>k.id!==mine.id);S.l++;if(!S.bag.length){gift={...makeKen(0),grip:1,bal:2};S.bag.push(gift)}S.active=S.bag[0].id}
- save();rivals=rivals.filter(v=>v!==r);rivals.push(spawn());encId=-1;
- const k=win?r.ken:mine;stage(k,win?'Yours now':r.name,win?'Victory spike':'');if(win)play(TRICKS[3].s.flatMap(s=>s[1]),()=>B===g);
+ const r=g.rival,mine=g.mine,won=r.ken,first=r.boss&&!S.bosses[r.key];let gift=null,isNew=false,coins=0,xp=0;
+ if(win){S.bag.push(won);S.w++;coins=r.boss?(first?r.coins:Math.round(r.coins/2)):30+r.skill*20;xp=r.boss?(first?r.xp:Math.round(r.xp/2)):40+r.skill*15;
+  if(r.boss)S.bosses[r.key]=true;addCoins(coins);track('win');if(g.you===0)track('clean');if(r.skill>=4)track('strong');isNew=gain(won);SFX.win()}
+ else{S.bag=S.bag.filter(k=>k.id!==mine.id);S.l++;xp=forfeit?0:10;if(!S.bag.length){gift={...makeKen(0),grip:1,bal:2};S.bag.push(gift)}S.active=S.bag[0].id;SFX.lose()}
+ if(xp)addXP(xp);save();if(r.boss)r.ken=makeKen(r.tier);else{rivals=rivals.filter(v=>v!==r);rivals.push(spawn())}encId=-1;
+ const k=win?won:mine;stage(k,win?'Yours now':r.name,win?'Victory spike':'');if(win)play(TRICKS[3].s.flatMap(s=>s[1]),()=>B===g);
  say(win?`${r.name} spelled KEN.`:forfeit?'You walked away from the duel.':'You spelled KEN.');
- $('#ctl').innerHTML=`<div class="end"><h2>${win?'You win':'You lose'}</h2><p>${win?`${esc(full(r.ken))} ${rarTag(r.ken)} goes in your bag.${isNew?' New dex entry!':''}`:`${esc(r.name)} walks off with your ${esc(full(mine))}.`}${gift?` A kind stranger hands you a ${esc(full(gift))} so you can keep playing.`:''}</p><button class="big" id="back">Back to the map</button></div>`;
- $('#back').onclick=()=>{$('#bt').hidden=true;B=null;SC=null;renderSide()};$('#back').focus()}
+ $('#ctl').innerHTML=`<div class="end"><h2>${win?(r.boss?'Boss beaten':'You win'):'You lose'}</h2>${coins||xp?`<p class="rw">${coins?`${COIN} +${coins}`:''}${coins&&xp?' · ':''}${xp?`+${xp} XP`:''}</p>`:''}<p>${win?`${esc(full(won))} ${rarTag(won)} goes in your bag.${isNew?' New dex entry! +50 XP':''}`:`${esc(r.name)} walks off with your ${esc(full(mine))}.`}${gift?` A kind stranger hands you a ${esc(full(gift))} so you can keep playing.`:''}</p><button class="big" id="back">Back to the map</button></div>`;
+ $('#back').onclick=closeOv;$('#back').focus()}
 let ffArm=0;$('#ff').onclick=()=>{if(!B||B.over)return;if(!ffArm){ffArm=1;$('#ff').textContent='Forfeit and lose your ken?';setTimeout(()=>{ffArm=0;if(B&&!B.over)$('#ff').textContent='Forfeit'},3000);return}ffArm=0;finish(false,true)};
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.body.dataset.tab=b.dataset.tab;
- document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b))});
+function setTab(t){const bd=document.body;bd.dataset.tab=t;if(t!=='map')bd.dataset.side=t;
+ document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===t));document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===bd.dataset.side))}
+document.querySelectorAll('.tabs,.seg').forEach(n=>n.addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)setTab(b.dataset.tab)}));
+const mb=$('#mute'),setMute=()=>{mb.setAttribute('aria-pressed',String(S.sound));mb.setAttribute('aria-label',S.sound?'Sound on':'Sound off')};setMute();
+mb.onclick=()=>{S.sound=!S.sound;save();setMute();if(S.sound)SFX.coin()};
+addEventListener('pointerdown',()=>{if(S.sound)ac()},{capture:true,once:true});
+ensureDaily();
 let framed=true;try{framed=window.top!==window.self}catch(_){}
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 if(!framed&&!standalone){const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
