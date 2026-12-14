@@ -1,5 +1,5 @@
-// Ken Quest offline cache: app shell first, then fonts and anything else as it is fetched.
-const CACHE = 'kenquest-v4';
+// Ken Quest offline cache: app shell first, then fonts and the game's own files as they are fetched.
+const CACHE = 'kenquest-v5';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)));
@@ -11,6 +11,9 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  // map tiles and other outside requests go straight to the network, so the cache never fills up with streets
+  const host = new URL(e.request.url).hostname;
+  if (host !== location.hostname && !/^fonts\.(googleapis|gstatic)\.com$/.test(host)) return;
   const isPage = e.request.mode === 'navigate';
   e.respondWith(
     (isPage

@@ -130,8 +130,14 @@ h1,h2,h3{font-family:Bungee,Rubik,sans-serif;font-weight:400;line-height:1.05;ma
 .arena{position:relative}.xbtn{position:absolute;right:12px;top:12px;width:40px;height:40px;min-height:0;border-radius:50%;background:var(--line);font-size:24px;line-height:1;z-index:3;display:none;padding:0}
 #bt:not([data-mode=duel]) .score{display:none}#bt:not([data-mode=duel]) .xbtn{display:block}#bt:not([data-mode=duel]) .stage{margin-top:46px}
 .rw{font-weight:700;display:flex;justify-content:center;align-items:center;gap:6px;margin:4px 0 12px;font-size:17px}.rw .ci{width:18px;height:18px}
+.modebtn{position:absolute;top:10px;right:10px;z-index:2;display:flex;align-items:center;gap:6px;background:var(--panel);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.15);min-height:40px;padding:0 14px 0 10px;font-size:14px;font-weight:700;border-radius:99px}
+.modebtn svg{width:18px;height:18px;color:var(--teal);flex:none}.modebtn[aria-pressed=true]{background:var(--teal);color:#fff}.modebtn[aria-pressed=true] svg{color:#fff}
+.near{right:136px}
+.attr{position:absolute;right:0;bottom:0;z-index:2;font-size:10px;line-height:1.5;background:var(--panel);opacity:.88;color:var(--ink);padding:1px 8px;border-radius:8px 0 0 0;white-space:nowrap}.mapwrap.geo .enc{bottom:26px}.mapwrap.geo .hint{bottom:30px}.attr a{color:inherit}
+.geocard{position:absolute;inset:0;z-index:4;display:grid;place-items:center;padding:16px;background:rgba(42,24,16,.45);animation:up .2s}
+.geocard[hidden]{display:none}.geocard>div{background:var(--panel);border-radius:20px;padding:18px 18px 16px;max-width:380px;box-shadow:0 12px 40px rgba(0,0,0,.3)}.geocard h3{font-family:Bungee;font-weight:400;font-size:20px;margin:0 0 8px;line-height:1.1}.geocard p{margin:0 0 8px;font-size:15px}.geocard .gbtns button{font-size:16px;min-height:48px}
 .tabs,.mobonly{display:none}
-.hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--panel);border-radius:99px;padding:8px 16px;font-size:14px;font-weight:500;box-shadow:0 4px 14px rgba(0,0,0,.18);white-space:nowrap;pointer-events:none}
+.hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--panel);border-radius:99px;padding:8px 16px;font-size:14px;font-weight:500;box-shadow:0 4px 14px rgba(0,0,0,.18);white-space:nowrap;pointer-events:none;max-width:calc(100% - 28px);overflow:hidden;text-overflow:ellipsis}
 .inst{display:flex;gap:12px;align-items:center;background:var(--red);color:#fff;border-radius:18px;padding:14px 16px;margin-bottom:16px}.inst b{display:block;font-size:16px}.inst p{margin:0;font-size:14px;opacity:.95}
 .inst button{background:#fff;color:var(--red);font-weight:700;padding:0 16px;flex:none}.inst[hidden]{display:none}
 @media(max-width:700px){
@@ -164,8 +170,8 @@ h1,h2,h3{font-family:Bungee,Rubik,sans-serif;font-weight:400;line-height:1.05;ma
 <div class="rec"><span class="lv"><b id="lvN">Lv 1</b><i><u id="lvB"></u></i></span><span class="coin"><svg class="ci" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#f2b134" stroke="#b97a0c"/><circle cx="8" cy="8" r="4" fill="none" stroke="#b97a0c" stroke-width="1.2"/></svg><b id="coinN">0</b></span><span id="rD">0 found</span><button class="mute" id="mute" aria-pressed="true" aria-label="Sound on"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button></div></header>
 <main class="main">
 <section id="pMap">
-<div class="mapwrap" id="mw"><canvas id="map" aria-label="Town map with nearby players"></canvas><div class="near" id="near"></div><div id="enc"></div></div>
-<p class="help">Walk with the arrow keys or WASD, or tap the map. Tap a player to walk over, then challenge them. In a duel, every step of a trick is a quick skill game, drawn from a shuffled deck of 12, and the ken and tama perform each step you land. The map is a made-up town.</p>
+<div class="mapwrap" id="mw"><canvas id="map" aria-label="Town map with nearby players"></canvas><div class="near" id="near"></div><div id="enc"></div><button class="modebtn" id="modeBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg><span id="modeTxt">Real world</span></button><div class="attr" id="attr" hidden><a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div><div class="geocard" id="geoCard" hidden><div role="dialog" aria-labelledby="gcH"><h3 id="gcH">Play on your real streets</h3><p>Rivals and bosses appear around you on a real map, and you walk up to them to duel. Friends standing in the same spot see the same rivals.</p><p class="tiny" style="margin:0 0 4px">Your location stays on this device. Map pieces come from OpenFreeMap, which sees roughly which area you are viewing. Watch where you walk, and never play while driving.</p><div class="gbtns"><button class="alt" id="gcNo">Not now</button><button id="gcYes">Use my location</button></div></div></div></div>
+<p class="help">Walk with the arrow keys or WASD, or tap the map. Tap a player to walk over, then challenge them. In a duel, every step of a trick is a quick skill game, drawn from a shuffled deck of 12, and the ken and tama perform each step you land. Tap Real world to play on your own streets: rivals appear around your real location and you walk to them. Otherwise you roam a made-up town.</p>
 </section>
 <aside class="side"><div class="seg" role="tablist" aria-label="Panels"><button role="tab" data-tab="bag" aria-selected="true">Bag</button><button role="tab" data-tab="tricks" aria-selected="false">Tricks</button><button role="tab" data-tab="shop" aria-selected="false">Shop</button><button role="tab" data-tab="dex" aria-selected="false">Dex</button></div><section id="pBag">
 <div class="inst" id="inst" hidden><div style="flex:1"><b>Install Ken Quest</b><p id="instTxt"></p></div><button id="instBtn" hidden>Install</button></div>
@@ -366,15 +372,16 @@ function fit(){const r=cv.parentElement.getBoundingClientRect(),d=devicePixelRat
 const mro=new ResizeObserver(fit);mro.observe(cv.parentElement);
 const hs=(i,j)=>{let h=(Math.imul(i,374761393)+Math.imul(j,668265263))|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296};
 function pal(){const t=document.documentElement.dataset.theme,dk=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
- return dk?{road:'#2e2622',dash:'#5e4d40',grass:'#1f3a26',tree:'#2f6038',bld:['#47362f','#3f3138','#4a3a2b'],plaza:'#3a312b',water:'#173f50',ink:'#f7eadb',tag:'#241b16'}
- :{road:'#e6d6bf',dash:'#fffaf0',grass:'#b6db8a',tree:'#6fb24e',bld:['#f8d6ad','#f2bea0','#e6d0e4'],plaza:'#f6ecdb',water:'#8fd0e4',ink:'#2a1810',tag:'#fff'}}
+ return dk?{road:'#2e2622',dash:'#5e4d40',grass:'#1f3a26',tree:'#2f6038',bld:['#47362f','#3f3138','#4a3a2b'],plaza:'#3a312b',water:'#173f50',ink:'#f7eadb',tag:'#241b16',ground:'#2a221d',rd:'#463a32',rdc:'#17110e',maj:'#6a5236',path:'#7a6654',rail:'#5a4c42',wood:'#24452c',sand:'#3d3526',shade:'rgba(0,0,0,.3)'}
+ :{road:'#e6d6bf',dash:'#fffaf0',grass:'#b6db8a',tree:'#6fb24e',bld:['#f8d6ad','#f2bea0','#e6d0e4'],plaza:'#f6ecdb',water:'#8fd0e4',ink:'#2a1810',tag:'#fff',ground:'#f3e8d4',rd:'#fffaf0',rdc:'#dcc5a2',maj:'#fbd68c',path:'#c3a079',rail:'#b5a596',wood:'#93c66c',sand:'#f1e0ad',shade:'rgba(60,30,0,.14)'}}
 const P={x:WORLD/2-C/2+RW/2-28,y:WORLD/2,tx:null,ty:null,face:1};
-const NAMES=["Juno","Taka","Rio","Mika","Dex","Ozzy","Lena","Kai","Sol","Remy","Pip","Nova","Yuki","Bo","Ines","Zed"];
+const NAMES=["Juno","Taka","Rio","Mika","Dex","Ozzy","Lena","Kai","Sol","Remy","Pip","Nova","Yuki","Bo","Ines","Zed","Ari","Cole","Mae","Theo","Nia","Hugo","Ivy","Jett","Kiko","Lux","Milo","Noor","Otis","Ren","Sage","Tavi","Uma","Vito","Wren","Xan","Yara","Zuri"];
 const COLS=["#e2632e","#1588a8","#7c3f8c","#2f8a4a","#d9820f","#c2366b","#4058c8","#8a5a2b"];
 let rivals=[],target=null;const keys={};
-function spawn(){let x,y;do{x=R(80,WORLD-80);y=R(80,WORLD-80)}while(Math.hypot(x-P.x,y-P.y)<260);
+function spawn(){let x,y;do{x=R(80,WORLD-80);y=R(80,WORLD-80)}while(Math.hypot(x-P.x,y-P.y)<260);return rivalAt(x,y)}
+function rivalAt(x,y){
  const skill=Math.max(1,Math.min(5,Math.round(R(.6,1.6+lvl().L*.4)))),q=Math.random(),r=skill===1?0:skill===2?(q<.35?1:0):skill===3?(q<.25?2:1):skill===4?(q<.2?3:2):(q<.12?4:q<.6?3:2);
- const used=rivals.map(v=>v.name);return{id:++uid,x,y,vx:0,vy:0,t:0,name:pick(NAMES.filter(n=>!used.includes(n))),col:pick(COLS),skill,ken:makeKen(r)}}
+ const used=rivals.map(v=>v.name);return{id:++uid,x,y,vx:0,vy:0,t:0,name:(f=>pick(f.length?f:NAMES))(NAMES.filter(n=>!used.includes(n))),col:pick(COLS),skill,ken:makeKen(r)}}
 for(let i=0;i<10;i++)rivals.push(spawn());
 const BOSSES=[{key:'rook',name:'Rook',title:'Park Boss',lvl:3,skill:4.4,tier:2,x:2*C,y:8*C,col:'#2f8a4a',coins:250,xp:200},
  {key:'vex',name:'Vex',title:'Plaza Boss',lvl:6,skill:5.4,tier:3,x:8*C,y:2*C,col:'#4058c8',coins:500,xp:350},
@@ -388,7 +395,7 @@ function drawBoss(r,near,now,p){const lock=lvl().L<r.lvl;circ(r.x,r.y+21,18,'rgb
 function rr(x,y,w,h,r){cx.beginPath();cx.roundRect?cx.roundRect(x,y,w,h,r):cx.rect(x,y,w,h);cx.fill()}
 function circ(x,y,r,f){cx.fillStyle=f;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
 function drawMap(now){const p=pal(),ox=P.x-VW/2,oy=P.y-VH/2;cx.save();cx.translate(-ox,-oy);
- cx.fillStyle=p.road;cx.fillRect(ox,oy,VW,VH);
+ if(GEO.on){drawStreets(p,ox,oy);drawRange()}else{cx.fillStyle=p.road;cx.fillRect(ox,oy,VW,VH);
  const i0=Math.floor(ox/C)-1,i1=Math.ceil((ox+VW)/C),j0=Math.floor(oy/C)-1,j1=Math.ceil((oy+VH)/C);
  cx.strokeStyle=p.dash;cx.lineWidth=3;cx.setLineDash([16,14]);cx.beginPath();
  for(let i=i0;i<=i1;i++){cx.moveTo(i*C,oy);cx.lineTo(i*C,oy+VH)}for(let j=j0;j<=j1;j++){cx.moveTo(ox,j*C);cx.lineTo(ox+VW,j*C)}cx.stroke();cx.setLineDash([]);
@@ -398,8 +405,8 @@ function drawMap(now){const p=pal(),ox=P.x-VW/2,oy=P.y-VH/2;cx.save();cx.transla
   else if(h<.42){cx.fillStyle=p.plaza;rr(x,y,s,s,14);circ(x+s/2,y+s/2,40,p.dash);circ(x+s/2,y+s/2,30,p.water);circ(x+s/2-8,y+s/2-8,6,'rgba(255,255,255,.5)')}
   else{const two=hs(j,i)<.5,parts=two?[[0,0,1,.5],[0,.5,1,.5]]:[[0,0,.5,.5],[.5,0,.5,.5],[0,.5,.5,.5],[.5,.5,.5,.5]];
    parts.forEach((q,k)=>{const bx=x+q[0]*s+6,by=y+q[1]*s+6,bw=q[2]*s-12,bh=q[3]*s-12;cx.fillStyle='rgba(0,0,0,.14)';rr(bx+6,by+8,bw,bh,10);
-    cx.fillStyle=p.bld[Math.floor(hs(i*3+k,j*5)*3)];rr(bx,by,bw,bh,10);cx.fillStyle='rgba(255,255,255,.22)';rr(bx+6,by+6,bw-12,8,4)})}}
- const near=nearest();
+    cx.fillStyle=p.bld[Math.floor(hs(i*3+k,j*5)*3)];rr(bx,by,bw,bh,10);cx.fillStyle='rgba(255,255,255,.22)';rr(bx+6,by+6,bw-12,8,4)})}}}
+ const near=GEO.on&&(GEO.fast||!GEO.fix)?null:nearest();
  for(const r of rivals){if(r.boss){drawBoss(r,near,now,p);continue}circ(r.x,r.y+16,13,'rgba(0,0,0,.18)');
   if(near&&near.r===r){cx.strokeStyle=r.col;cx.lineWidth=3;cx.globalAlpha=.5+.5*Math.sin(now/200);cx.beginPath();cx.arc(r.x,r.y,24+4*Math.sin(now/200),0,7);cx.stroke();cx.globalAlpha=1}
   circ(r.x,r.y,15,'#fff');circ(r.x,r.y,12.5,r.col);cx.fillStyle='#fff';cx.font='700 13px Rubik,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(r.name[0],r.x,r.y+1);
@@ -408,37 +415,145 @@ function drawMap(now){const p=pal(),ox=P.x-VW/2,oy=P.y-VH/2;cx.save();cx.transla
  circ(P.x,P.y+17,15,'rgba(0,0,0,.2)');circ(P.x,P.y,17,'#fff');circ(P.x,P.y,14,'#0a8c8a');circ(P.x+P.face*18,P.y-8,7,activeKen().c1);
  cx.fillStyle=p.tag;rr(P.x-20,P.y-42,40,18,9);cx.fillStyle=p.ink;cx.font='700 11px Rubik,sans-serif';cx.textAlign='center';cx.fillText('YOU',P.x,P.y-32);
  cx.restore()}
-function nearest(){let b=null;for(const r of rivals){const d=Math.hypot(r.x-P.x,r.y-P.y);if(!b||d<b.d)b={r,d}}return b&&b.d<80?b:null}
+function nearest(){let b=null;for(const r of rivals){const d=Math.hypot(r.x-P.x,r.y-P.y);if(!b||d<b.d)b={r,d}}return b&&b.d<(GEO.on?rangePx():80)?b:null}
 let drag=false;const toWorld=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left+P.x-VW/2,e.clientY-b.top+P.y-VH/2]};
-cv.addEventListener('pointerdown',e=>{const[wx,wy]=toWorld(e);drag=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}
+cv.addEventListener('pointerdown',e=>{const[wx,wy]=toWorld(e);if(GEO.on){const r=rivals.find(r=>Math.hypot(r.x-wx,r.y-wy)<32);if(r)geoInfo(r);return}drag=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}
  target=rivals.find(r=>Math.hypot(r.x-wx,r.y-wy)<32)||null;P.tx=wx;P.ty=wy});
 cv.addEventListener('pointermove',e=>{if(!drag||target)return;const[wx,wy]=toWorld(e);P.tx=wx;P.ty=wy});
 const stopDrag=()=>{drag=false};cv.addEventListener('pointerup',stopDrag);cv.addEventListener('pointercancel',stopDrag);
 const nk=e=>e.key.length===1?e.key.toLowerCase():e.key;
 addEventListener('keydown',e=>{if(keyH){if(keyH.key&&!e.repeat)keyH.key(nk(e),true);if([' ','Enter','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))e.preventDefault();return}
- if(!$('#bt').hidden)return;const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)){keys[k]=1;P.tx=null;target=null;e.preventDefault()}});
+ if(!$('#bt').hidden||GEO.on)return;const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)){keys[k]=1;P.tx=null;target=null;e.preventDefault()}});
 addEventListener('keyup',e=>{if(keyH&&keyH.key)keyH.key(nk(e),false);keys[e.key.toLowerCase()]=0});
 let encId,last=performance.now(),nt=0,walkAcc=0;
 function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
- if($('#bt').hidden){let dx=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0),dy=(keys.arrowdown||keys.s?1:0)-(keys.arrowup||keys.w?1:0);
+ if($('#bt').hidden){if(GEO.on)geoStep(dt,now);else{let dx=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0),dy=(keys.arrowdown||keys.s?1:0)-(keys.arrowup||keys.w?1:0);
   if(target){P.tx=target.x;P.ty=target.y;if(Math.hypot(target.x-P.x,target.y-P.y)<50){P.tx=null;target=null}}
   if(P.tx!=null){const ax=P.tx-P.x,ay=P.ty-P.y,d=Math.hypot(ax,ay);if(d<4)P.tx=null;else{dx=ax/d;dy=ay/d}}
   const m=Math.hypot(dx,dy);if(m){P.x+=dx/m*190*dt;P.y+=dy/m*190*dt;if(dx)P.face=Math.sign(dx);walkAcc+=95*dt;if(walkAcc>=60){track('walk',walkAcc);walkAcc=0}}
   P.x=Math.max(20,Math.min(WORLD-20,P.x));P.y=Math.max(20,Math.min(WORLD-20,P.y));
   const nr=nearest();for(const r of rivals){if(r.boss||(nr&&nr.r===r))continue;r.t-=dt;if(r.t<=0){r.t=R(1.5,4);const a=R(0,7),sp=Math.random()<.4?0:28;r.vx=Math.cos(a)*sp;r.vy=Math.sin(a)*sp}
-   r.x=Math.max(40,Math.min(WORLD-40,r.x+r.vx*dt));r.y=Math.max(40,Math.min(WORLD-40,r.y+r.vy*dt))}
-  const id=nr?nr.r.id:null;if(id!==encId){encId=id;renderEnc(nr&&nr.r)}
+   r.x=Math.max(40,Math.min(WORLD-40,r.x+r.vx*dt));r.y=Math.max(40,Math.min(WORLD-40,r.y+r.vy*dt))}}
+  const nr=GEO.on&&(GEO.fast||!GEO.fix)?null:nearest(),id=nr?nr.r.id:'h:'+hintText();if(id!==encId){encId=id;renderEnc(nr&&nr.r)}
   if(now>nt){nt=now+600;renderNear()}}
  drawMap(now);requestAnimationFrame(tick)}
-function renderNear(){const list=rivals.map(r=>({r,d:Math.hypot(r.x-P.x,r.y-P.y)})).sort((a,b)=>a.d-b.d).slice(0,3);
- $('#near').innerHTML=list.map(({r,d})=>`<button data-id="${r.id}"><span class="dot" style="background:${r.col}">${esc(r.name[0])}</span>${esc(r.name)} <span style="color:var(--mute)">${Math.round(d/2)} m</span></button>`).join('')}
-$('#near').addEventListener('click',e=>{const b=e.target.closest('button');if(b)target=rivals.find(r=>r.id===+b.dataset.id)||null});
-function renderEnc(r){const el=$('#enc');if(!r){el.innerHTML='<div class="hint">Tap or drag on the map to walk to a player</div>';return}const k=r.ken,me=activeKen();
+function renderNear(){const list=GEO.on&&!GEO.fix?[]:rivals.map(r=>({r,d:Math.hypot(r.x-P.x,r.y-P.y)})).sort((a,b)=>a.d-b.d).slice(0,3);
+ $('#near').innerHTML=list.map(({r,d})=>`<button data-id="${r.id}"><span class="dot" style="background:${r.col}">${esc(r.name[0])}</span>${esc(r.name)} <span style="color:var(--mute)">${fmtM(d*mpp())}</span></button>`).join('')}
+$('#near').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=rivals.find(r=>r.id===+b.dataset.id)||null;if(GEO.on){if(r)geoInfo(r)}else target=r});
+function renderEnc(r){const el=$('#enc');if(!r){el.innerHTML=`<div class="hint">${hintText()}</div>`;return}const k=r.ken,me=activeKen();
  if(r.boss){const lock=lvl().L<r.lvl,first=!S.bosses[r.key];
   el.innerHTML=`<div class="enc">${kSVG(k)}<div class="info"><b>${esc(r.name)}</b> <span style="color:#d9820f;font-weight:700">${esc(r.title)}</span><small>${lock?`Reach level ${r.lvl} to challenge. Bosses only set ●●● tricks or harder and stake ${/^[AEIOU]/.test(RAR[k.r][0])?'an':'a'} ${RAR[k.r][0]} kendama.`:`Boss duel for their ${esc(full(k))} (<b style="font-size:13px;color:${RAR[k.r][1]}">${RAR[k.r][0]}</b>) plus ${first?r.coins:Math.round(r.coins/2)} coins. You put up your ${esc(full(me))}.`}</small></div>${lock?'':'<button class="go" id="chal">Challenge</button>'}</div>`;
   if(!lock)$('#chal').onclick=()=>startBattle(r);return}
  el.innerHTML=`<div class="enc">${kSVG(k)}<div class="info"><b>${esc(r.name)}</b> <span style="color:${r.col}">${stars(r.skill)}</span><small>Playing for their ${esc(full(k))} (<b style="font-size:13px;color:${RAR[k.r][1]}">${RAR[k.r][0]}</b>). You put up your ${esc(full(me))}.</small></div><button class="go" id="chal">Play KEN</button></div>`;
  $('#chal').onclick=()=>startBattle(r)}
+
+/* ---------- real world mode: GPS, OpenFreeMap vector tiles drawn in the game's style, location-seeded rivals ---------- */
+const Z=17,WPX=256*2**Z,RANGE=50,CELL=192,BCELL=1024,WIN=9e5,TZ=14,TPX=256*2**(Z-TZ);
+const mxA=lng=>(lng+180)/360*WPX,myA=lat=>{const s=Math.sin(lat*Math.PI/180);return(.5-Math.log((1+s)/(1-s))/(4*Math.PI))*WPX};
+const GEO={on:false,fix:false,O:null,lat:0,acc:0,gx:0,gy:0,watch:null,fast:false,spd:0,last:null,wp:null,key:'',nextChk:0,town:null};
+const mpp=()=>GEO.on?156543.034*Math.cos(GEO.lat*Math.PI/180)/2**Z:.5,rangePx=()=>RANGE/mpp();
+const fmtM=m=>m>=1000?(m/1000).toFixed(1)+' km':Math.round(m)+' m';
+const hintText=()=>!GEO.on?'Tap or drag on the map to walk to a player':!GEO.fix?'Finding your location…':GEO.fast?'Moving too fast. Ken Quest is for walking.':GEO.acc>80?`Weak GPS (±${Math.round(GEO.acc)} m). Try heading outside.`:'Walk up to a player to challenge them';
+function srand(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}let a=h>>>0;
+ return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function seeded(str,fn){const m=Math.random;Math.random=srand(str);try{return fn()}finally{Math.random=m}}
+S.gb=(S.gb||[]).filter(g=>+g.split(',')[2]>=Math.floor(Date.now()/WIN)-1);
+function geoRivals(){if(!GEO.O)return;const ax=GEO.gx+GEO.O[0],ay=GEO.gy+GEO.O[1],ci=Math.floor(ax/CELL),cj=Math.floor(ay/CELL),bi=Math.floor(ax/BCELL),bj=Math.floor(ay/BCELL),w=Math.floor(Date.now()/WIN),key=[ci,cj,w,lvl().L].join();
+ if(key===GEO.key)return;GEO.key=key;const keep=new Map(rivals.map(r=>[r.gid,r])),out=[],gb=new Set(S.gb);
+ for(let i=ci-3;i<=ci+3;i++)for(let j=cj-3;j<=cj+3;j++){const rnd=srand(`n${i},${j},${w}`),q=rnd(),n=q<.3?0:q<.78?1:2;
+  for(let k=0;k<n;k++){const gid=`${i},${j},${w},${k}`;if(gb.has(gid))continue;if(keep.has(gid)){out.push(keep.get(gid));continue}
+   out.push(seeded('r'+gid,()=>{const r=rivalAt((i+R(.08,.92))*CELL-GEO.O[0],(j+R(.08,.92))*CELL-GEO.O[1]);r.name=pick(NAMES);r.col=pick(COLS);r.gid=gid;return r}))}}
+ for(let i=bi-1;i<=bi+1;i++)for(let j=bj-1;j<=bj+1;j++){const gid=`b${i},${j}`;if(srand('h'+gid)()<.45)continue;if(keep.has(gid)){out.push(keep.get(gid));continue}
+  out.push(seeded(gid,()=>{const q=Math.random(),b=BOSSES[q<.5?0:q<.83?1:2];return{...b,id:++uid,gid,boss:true,vx:0,vy:0,t:0,x:(i+R(.2,.8))*BCELL-GEO.O[0],y:(j+R(.2,.8))*BCELL-GEO.O[1],ken:makeKen(b.tier)}}))}
+ rivals=out;encId=-1}
+function geoBeat(r){S.gb.push(r.gid);save();rivals=rivals.filter(v=>v!==r)}
+function geoInfo(r){const d=Math.hypot(r.x-P.x,r.y-P.y)*mpp();if(d<=RANGE&&!GEO.fast)return;
+ toast(`${r.boss?r.name+', '+r.title:r.name} is ${fmtM(d)} away. Walk within ${RANGE} m to challenge.`)}
+function onFix(pos){const c=pos.coords,ax=mxA(c.longitude),ay=myA(c.latitude),t=pos.timestamp||Date.now();
+ if(!GEO.O||Math.hypot(ax-GEO.O[0],ay-GEO.O[1])>2e5){GEO.O=[Math.floor(ax/TPX)*TPX,Math.floor(ay/TPX)*TPX];rivals=[];GEO.key='';GEO.last=GEO.wp=null;BASE.dirty=true;P.x=ax-GEO.O[0];P.y=ay-GEO.O[1]}
+ GEO.lat=c.latitude;GEO.acc=c.accuracy||0;const nx=ax-GEO.O[0],ny=ay-GEO.O[1],m=mpp();
+ const dt=GEO.last?(t-GEO.last.t)/1000:0,hasSp=c.speed!=null&&c.speed>=0;
+ if(hasSp||(GEO.last&&dt>=1.5&&GEO.acc<30)){const sp=Math.min(40,hasSp?c.speed:Math.hypot(nx-GEO.last.x,ny-GEO.last.y)*m/dt);GEO.spd=GEO.spd*.6+sp*.4;GEO.fast=GEO.fast?GEO.spd>6:GEO.spd>10}
+ if(!GEO.last||dt>=1.5||hasSp)GEO.last={x:nx,y:ny,t};GEO.lastT=performance.now();
+ if(!GEO.wp)GEO.wp={x:nx,y:ny};else{const dm=Math.hypot(nx-GEO.wp.x,ny-GEO.wp.y)*m;if(dm>=5){if(GEO.acc<40&&!GEO.fast&&dm<150)track('walk',dm);GEO.wp={x:nx,y:ny}}}
+ const first=!GEO.fix;GEO.fix=true;GEO.gx=nx;GEO.gy=ny;if(first){P.x=nx;P.y=ny;$('#attr').hidden=false;loadTileURL()}geoRivals()}
+function onGeoErr(e){if(e.code===1){geoStop();S.geo=false;save();toast('Location is blocked for this site. Allow it in your browser settings to play on real streets.','big')}}
+function geoStart(){if(!navigator.geolocation){toast('This browser can’t share your location, so you’re staying in town.');return}
+ if(GEO.on)return;GEO.town={x:P.x,y:P.y,rivals};rivals=[];GEO.on=true;GEO.fix=false;GEO.O=null;GEO.key='';GEO.fast=false;GEO.spd=0;GEO.last=GEO.wp=null;P.tx=null;target=null;
+ try{GEO.watch=navigator.geolocation.watchPosition(onFix,onGeoErr,{enableHighAccuracy:true,maximumAge:5000,timeout:30000})}catch(_){geoStop();toast('Location isn’t available here, so you’re staying in town.');return}
+ S.geo=true;save();updMode();encId=-1}
+function geoStop(){if(GEO.watch!=null)try{navigator.geolocation.clearWatch(GEO.watch)}catch(_){}GEO.watch=null;if(!GEO.on)return;GEO.on=false;GEO.fix=false;
+ if(GEO.town){P.x=GEO.town.x;P.y=GEO.town.y;rivals=GEO.town.rivals;GEO.town=null}$('#attr').hidden=true;updMode();encId=-1}
+function geoStep(dt,now){if(!GEO.fix)return;if(GEO.fast&&performance.now()-GEO.lastT>8000){GEO.fast=false;GEO.spd=0}const k=Math.min(1,dt*2.5),dx=GEO.gx-P.x;P.x+=dx*k;P.y+=(GEO.gy-P.y)*k;if(Math.abs(dx)>.2)P.face=Math.sign(dx);
+ if(now>GEO.nextChk){GEO.nextChk=now+2000;geoRivals()}}
+function updMode(){const b=$('#modeBtn');b.setAttribute('aria-pressed',String(GEO.on));$('#modeTxt').textContent=GEO.on?'Town':'Real world';
+ $('#mw').classList.toggle('geo',GEO.on);b.setAttribute('aria-label',GEO.on?'Go back to the made-up town':'Play on your real streets')}
+$('#modeBtn').onclick=()=>{if(GEO.on){geoStop();S.geo=false;save();return}if(S.geoOk)geoStart();else $('#geoCard').hidden=false};
+$('#gcNo').onclick=()=>{$('#geoCard').hidden=true};$('#gcYes').onclick=()=>{$('#geoCard').hidden=true;S.geoOk=true;save();geoStart()};
+function drawRange(){if(!GEO.fix)return;const m=mpp();if(GEO.acc>RANGE){circ(P.x,P.y,GEO.acc/m,'rgba(10,140,138,.07)')}
+ circ(P.x,P.y,RANGE/m,'rgba(10,140,138,.1)');cx.strokeStyle='rgba(10,140,138,.55)';cx.lineWidth=2;cx.setLineDash([6,6]);cx.beginPath();cx.arc(P.x,P.y,RANGE/m,0,7);cx.stroke();cx.setLineDash([])}
+/* vector tiles: a small Mapbox Vector Tile decoder that turns each tile into a few Path2D layers */
+const TILE={url:null,loading:false,cache:new Map(),warned:false};
+async function loadTileURL(){if(TILE.url||TILE.loading)return;TILE.loading=true;
+ try{const c=JSON.parse(localStorage.kq_tiles||'null');if(c&&Date.now()-c.t<432e5){TILE.url=c.u;return}
+  const j=await(await fetch('https://tiles.openfreemap.org/planet')).json();if(!j.tiles||!j.tiles[0])throw 0;TILE.url=j.tiles[0];localStorage.kq_tiles=JSON.stringify({u:TILE.url,t:Date.now()})}
+ catch(_){if(!TILE.warned){TILE.warned=true;toast('Couldn’t load the street map. Rivals still appear around you.')}setTimeout(()=>{TILE.warned=false},6e4)}
+ finally{TILE.loading=false;BASE.dirty=true}}
+async function unz(b){const u=new Uint8Array(b);if(u[0]===31&&u[1]===139&&window.DecompressionStream)return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());return u}
+function getTile(x,y){const k=x+'/'+y;let t=TILE.cache.get(k);if(t){t.used=performance.now();return t}if(!TILE.url)return null;
+ t={used:performance.now(),b:null};TILE.cache.set(k,t);
+ if(TILE.cache.size>30){const old=[...TILE.cache.entries()].sort((a,b)=>a[1].used-b[1].used).slice(0,TILE.cache.size-30);old.forEach(([k2])=>TILE.cache.delete(k2))}
+ fetch(TILE.url.replace('{z}',TZ).replace('{x}',x).replace('{y}',y)).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(unz).then(u=>{t.b=buildTile(u);BASE.dirty=true})
+  .catch(e=>{if(e===404||e===410){localStorage.removeItem('kq_tiles');TILE.url=null;TILE.cache.clear();loadTileURL()}else setTimeout(()=>TILE.cache.delete(k),15000)});
+ return t}
+const TD=new TextDecoder();
+function buildTile(buf){let p=0;const dv=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);
+ const vi=()=>{let r=0,m=1,b;do{b=buf[p++];r+=(b&127)*m;m*=128}while(b>=128&&p<buf.length);return r};
+ const skip=w=>{if(w===0)vi();else if(w===1)p+=8;else if(w===2){const l=vi();p+=l}else if(w===5)p+=4;else p=buf.length};
+ const zz=n=>n%2?-(n+1)/2:n/2,out={ext:4096},B=k=>out[k]||(out[k]=new Path2D());
+ const geom=(path,a,e)=>{p=a;let x=0,y=0;while(p<e){const c=vi(),cmd=c&7,n=c>>3;if(cmd===7){path.closePath();continue}
+  for(let i=0;i<n&&p<e;i++){x+=zz(vi());y+=zz(vi());cmd===1?path.moveTo(x,y):path.lineTo(x,y)}}};
+ const ROAD={motorway:'maj',trunk:'maj',primary:'maj',secondary:'mid',tertiary:'mid',minor:'min',raceway:'min',busway:'min',service:'svc',track:'svc',path:'path',rail:'rail',transit:'rail'};
+ const LC={wood:'wood',grass:'grass',farmland:'grass',wetland:'grass',sand:'sand'};
+ const LU={pitch:'grass',playground:'grass',cemetery:'grass',garden:'grass',park:'grass',recreation_ground:'grass',stadium:'grass'};
+ while(p<buf.length){const tg=vi();if((tg>>3)===3&&(tg&7)===2){const len=vi(),end=p+len;layer(end);p=end}else skip(tg&7)}
+ function layer(end){let name='';const keys=[],vals=[],fs=[];
+  while(p<end){const tg=vi(),f=tg>>3,w=tg&7;
+   if(f===1&&w===2){const l=vi();name=TD.decode(buf.subarray(p,p+l));p+=l}
+   else if(f===2&&w===2){const l=vi();fs.push([p,p+l]);p+=l}
+   else if(f===3&&w===2){const l=vi();keys.push(TD.decode(buf.subarray(p,p+l)));p+=l}
+   else if(f===4&&w===2){const l=vi(),e=p+l;let v=null;while(p<e){const t2=vi(),f2=t2>>3,w2=t2&7;
+     if(f2===1&&w2===2){const l2=vi();v=TD.decode(buf.subarray(p,p+l2));p+=l2}else if(f2===2&&w2===5){v=dv.getFloat32(p,true);p+=4}else if(f2===3&&w2===1){v=dv.getFloat64(p,true);p+=8}
+     else if(w2===0){const n=vi();v=f2===6?zz(n):n}else skip(w2)}vals.push(v)}
+   else if(f===5&&w===0)out.ext=vi();else skip(w)}
+  if(!['water','waterway','landcover','landuse','park','transportation','building'].includes(name))return;
+  let bi=0;for(const[a,e]of fs){p=a;let type=0,cls='',brn='',g=null;
+   while(p<e){const tg=vi(),f=tg>>3,w=tg&7;
+    if(f===2&&w===2){const l=vi(),te=p+l;while(p<te){const k=keys[vi()],v=vals[vi()];if(k==='class')cls=v;else if(k==='brunnel')brn=v}}
+    else if(f===3&&w===0)type=vi();else if(f===4&&w===2){const l=vi();g=[p,p+l];p+=l}else skip(w)}
+   if(!g)continue;let k=null;
+   if(name==='water')k=type===3?'water':null;else if(name==='waterway')k=type===2?'wline':null;else if(name==='park')k=type===3?'grass':null;
+   else if(name==='landcover')k=type===3?LC[cls]:null;else if(name==='landuse')k=type===3?LU[cls]:null;else if(name==='building')k=type===3?'bld'+(bi++%3):null;
+   else if(name==='transportation')k=type===2&&brn!=='tunnel'?ROAD[String(cls).replace('_construction','')]:null;
+   if(k)geom(B(k),g[0],g[1])}}
+ return out}
+const BASE={c:document.createElement('canvas'),x:0,y:0,w:0,h:0,d:0,key:'',dirty:true},MG=192;
+function drawStreets(p,ox,oy){const d=Math.min(devicePixelRatio||1,2.5),w=Math.ceil(VW)+MG*2,h=Math.ceil(VH)+MG*2;
+ if(BASE.dirty||BASE.w!==w||BASE.h!==h||BASE.d!==d||BASE.key!==p.ground||Math.abs(ox-MG-BASE.x)>MG*.8||Math.abs(oy-MG-BASE.y)>MG*.8)renderBase(p,Math.round(ox-MG),Math.round(oy-MG),w,h,d);
+ cx.drawImage(BASE.c,BASE.x,BASE.y,BASE.w,BASE.h)}
+function renderBase(p,bx,by,w,h,d){const c=BASE.c;if(c.width!==w*d||c.height!==h*d){c.width=w*d;c.height=h*d}const b=c.getContext('2d');
+ Object.assign(BASE,{x:bx,y:by,w,h,d,key:p.ground,dirty:false});b.setTransform(d,0,0,d,0,0);b.fillStyle=p.ground;b.fillRect(0,0,w,h);if(!GEO.O)return;
+ const ax=bx+GEO.O[0],ay=by+GEO.O[1],x0=Math.floor(ax/TPX),x1=Math.floor((ax+w)/TPX),y0=Math.floor(ay/TPX),y1=Math.floor((ay+h)/TPX),n=2**TZ;
+ for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){if(y<0||y>=n)continue;const t=getTile(((x%n)+n)%n,y);if(!t||!t.b)continue;
+  const k=TPX/t.b.ext;b.save();b.setTransform(d,0,0,d,(x*TPX-ax)*d,(y*TPX-ay)*d);b.beginPath();b.rect(0,0,TPX,TPX);b.clip();b.scale(k,k);drawVec(b,t.b,p,k);b.restore()}}
+function drawVec(b,L,p,k){const fill=(key,col)=>{if(L[key]){b.fillStyle=col;b.fill(L[key])}},line=(key,col,px,dash)=>{if(!L[key])return;b.strokeStyle=col;b.lineWidth=px/k;b.setLineDash(dash?dash.map(v=>v/k):[]);b.stroke(L[key])};
+ b.lineJoin='round';b.lineCap='round';
+ fill('sand',p.sand);fill('grass',p.grass);fill('wood',p.wood);fill('water',p.water);line('wline',p.water,3);
+ line('path',p.path,2,[5,4]);line('rail',p.rail,2.5,[8,5]);
+ line('svc',p.rdc,6.5);line('min',p.rdc,11);line('mid',p.rdc,14);line('maj',p.rdc,17);
+ line('svc',p.rd,4.5);line('min',p.rd,8.5);line('mid',p.rd,11);line('maj',p.maj,13);b.setLineDash([]);
+ b.save();b.translate(3/k,4/k);['bld0','bld1','bld2'].forEach(q=>fill(q,p.shade));b.restore();['bld0','bld1','bld2'].forEach((q,i)=>fill(q,p.bld[i]))}
+if(S.geo&&S.geoOk){const go=()=>geoStart();if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'geolocation'}).then(st=>{if(st.state==='granted')go()}).catch(()=>{})}
 
 /* ---------- trick animation ---------- */
 const HX=180,L=92,GY=300,ANC=4;
@@ -647,7 +762,7 @@ function finish(win,forfeit){const g=B;g.over=true;keyH=null;$('#game').hidden=t
  if(win){S.bag.push(won);S.w++;coins=r.boss?(first?r.coins:Math.round(r.coins/2)):30+r.skill*20;xp=r.boss?(first?r.xp:Math.round(r.xp/2)):40+r.skill*15;
   if(r.boss)S.bosses[r.key]=true;addCoins(coins);track('win');if(g.you===0)track('clean');if(r.skill>=4)track('strong');isNew=gain(won);SFX.win()}
  else{S.bag=S.bag.filter(k=>k.id!==mine.id);S.l++;xp=forfeit?0:10;if(!S.bag.length){gift={...makeKen(0),grip:1,bal:2};S.bag.push(gift)}S.active=S.bag[0].id;SFX.lose()}
- if(xp)addXP(xp);save();if(r.boss)r.ken=makeKen(r.tier);else{rivals=rivals.filter(v=>v!==r);rivals.push(spawn())}encId=-1;
+ if(xp)addXP(xp);save();if(r.boss)r.ken=makeKen(r.tier);else if(r.gid){geoBeat(r)}else{rivals=rivals.filter(v=>v!==r);rivals.push(spawn())}encId=-1;
  const k=win?won:mine;stage(k,win?'Yours now':r.name,win?'Victory spike':'');if(win)play(TRICKS[3].s.flatMap(s=>s[1]),()=>B===g);
  say(win?`${r.name} spelled KEN.`:forfeit?'You walked away from the duel.':'You spelled KEN.');
  $('#ctl').innerHTML=`<div class="end"><h2>${win?(r.boss?'Boss beaten':'You win'):'You lose'}</h2>${coins||xp?`<p class="rw">${coins?`${COIN} +${coins}`:''}${coins&&xp?' · ':''}${xp?`+${xp} XP`:''}</p>`:''}<p>${win?`${esc(full(won))} ${rarTag(won)} goes in your bag.${isNew?' New dex entry! +50 XP':''}`:`${esc(r.name)} walks off with your ${esc(full(mine))}.`}${gift?` A kind stranger hands you a ${esc(full(gift))} so you can keep playing.`:''}</p><button class="big" id="back">Back to the map</button></div>`;

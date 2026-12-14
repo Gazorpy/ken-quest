@@ -11,6 +11,7 @@ A location-style kendama game for the browser. Roam a made-up town, find kendama
 - Three boss rivals on the map (Rook, Vex and Sensei Oda), each locked until you reach their level
 - Three new daily challenges every day
 - Sound effects made in the browser, with a mute button
+- **Real world mode:** tap *Real world* on the map to play on your own streets. Rivals and bosses appear around your real location, and you walk within 50 m of one to duel. Rivals are placed by map position and refresh every 15 minutes, so friends in the same spot see the same players. Town mode is still there for playing indoors.
 - Installs to a phone home screen and works offline
 
 ## Play
@@ -33,5 +34,9 @@ Your bag, level, coins, record and dex are saved on the device.
 | `manifest.webmanifest` | App name, icons and colours for installing |
 | `sw.js` | Service worker that caches the game for offline play |
 | `icon-*.png`, `apple-touch-icon.png` | App icons |
+
+## Real world mode and privacy
+
+Your location is used only on your device and is never uploaded. The street map is drawn from [OpenFreeMap](https://openfreemap.org) vector tiles (© [OpenMapTiles](https://www.openmaptiles.org/), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)). Fetching those tiles shows OpenFreeMap roughly which area you are looking at. Duels lock while you are moving faster than walking pace. Watch where you are going, and never play while driving.
 
 Brand names belong to their makers. In-game rarity is made up for play, and the game isn't affiliated with any kendama company.
